@@ -36,12 +36,12 @@ export const brands = [
   {
     // 2026-12-03 오너 결정: 게임·AI 인플루언서·아동 콘텐츠를 묶는 콘텐츠 스튜디오 브랜드. 도메인은 아직 없음.
     // 로고(애플식): 워드마크는 가족 규칙 그대로, 심볼은 토성(밝은 바탕 T4 · 어두운 바탕 T1).
-    // 문구(오너): AI와 함께 만드는 게 아니라, AI 자체가 인터랙티브 콘텐츠가 된다.
+    // 문구(오너): AI와 함께 만드는 게 아니라, AI 자체가 살아 숨 쉬는 인터랙티브 콘텐츠. 회사 페이지라 사업 소개로 담백하게.
     soon: true,
     name: 'native worlds',
     nameKo: '네이티브월즈',
-    what: '인터랙티브 AI 콘텐츠',
-    note: 'AI가 곧 콘텐츠입니다. 말을 걸면 대답합니다.',
+    what: '게임 · AI 캐릭터 · 아이 콘텐츠',
+    note: 'AI가 살아 숨 쉬는 인터랙티브 콘텐츠를 만듭니다.',
     logo: '/logos/native-worlds.svg',
     logoDark: '/logos/native-worlds-white.svg',
     symbol: '/logos/native-worlds-symbol-white.svg',
