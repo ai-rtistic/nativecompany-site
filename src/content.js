@@ -61,7 +61,7 @@ export const brands = [
     name: 'native campus',
     nameKo: '네이티브캠퍼스',
     what: '기업 AI 교육',
-    line: '현업 강사가 기업 담당자와 직접 커리큘럼을 짜고, 그대로 가르칩니다.',
+    line: '그 회사의 실제 일로 배우는 AI. 첫 시간부터 직접 해 봅니다.',
     url: 'https://nativecampus.com',
     logo: '/logos/native-campus.svg',
     logoDark: '/logos/native-campus-white.svg',
