@@ -16,7 +16,7 @@ export const pages = {
   },
   '/about/': {
     title: '회사 소개 — native company',
-    description: 'native company는 AI 네이티브 회사입니다. 이름에 담은 뜻, 일하는 방식, 회사 정보.',
+    description: '모든 것을 AI로. native company의 이름에 담은 뜻, 믿는 것, 회사 정보.',
   },
   '/brands/': {
     title: '브랜드 — native company',
