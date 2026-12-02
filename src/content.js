@@ -5,7 +5,7 @@ export const site = {
   url: 'https://nativecompany.kr/',
   title: 'native company 네이티브컴퍼니',
   description:
-    'native company(네이티브컴퍼니)는 AI 네이티브 회사입니다. 분야마다 브랜드를 두고 운영합니다.',
+    '모든 것을 AI로. native company(네이티브컴퍼니)가 운영하는 브랜드와 사업자 정보입니다.',
 }
 
 // 사업자 정보 — 2026-12-02 오너 확인. 값은 유쳐 사이트(www.uture.kr) 표기와 같다.
