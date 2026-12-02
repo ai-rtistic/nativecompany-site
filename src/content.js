@@ -24,7 +24,7 @@ export const pages = {
   },
   '/careers/': {
     title: '인재 채용 — native company',
-    description: 'native company가 AI 네이티브를 찾습니다. 상시 지원.',
+    description: 'native company가 AI Native를 찾습니다. 상시 지원.',
   },
   '/newsroom/': {
     title: '소식 — native company',
