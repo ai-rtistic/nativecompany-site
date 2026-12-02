@@ -17,13 +17,18 @@ function renderSoon(b) {
             ${
               b.logo
                 ? `<div class="brand__head">${
-                    b.symbol ? `<img class="brand__sym" src="${esc(b.symbol)}" alt="" width="48" height="48">` : ''
+                    b.symbol
+                      ? `<picture class="brand__sym">${
+                          b.symbolDark ? `<source srcset="${esc(b.symbolDark)}" media="(prefers-color-scheme: dark)">` : ''
+                        }<img src="${esc(b.symbol)}" alt="" width="48" height="48"></picture>`
+                      : ''
                   }<picture class="brand__logo">
               <source srcset="${esc(b.logoDark)}" media="(prefers-color-scheme: dark)">
               <img src="${esc(b.logo)}" alt="${esc(b.name)}" height="32">
             </picture></div>`
                 : `<span class="brand__name">${esc(b.name)}</span>`
             }
+            ${b.what ? `<span class="brand__what">${esc(b.what)}${b.nameKo ? ` · ${esc(b.nameKo)}` : ''}</span>` : ''}
             <span class="brand__note">${esc(b.note)}</span>
           </div>
         </li>`
