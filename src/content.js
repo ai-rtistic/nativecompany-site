@@ -32,6 +32,8 @@ export const brands = [
     url: 'https://nativecampus.com',
     logo: '/logos/native-campus.svg',
     logoDark: '/logos/native-campus-white.svg',
+    symbol: '/logos/symbol-white.svg', // 가족 심볼(n + 블록 커서). 밝은 바탕 흰 타일
+    symbolDark: '/logos/symbol-ink.svg',
   },
   {
     // 2026-12-03 오너 결정: 게임·AI 인플루언서·아동 콘텐츠를 묶는 콘텐츠 스튜디오 브랜드. 도메인은 아직 없음.

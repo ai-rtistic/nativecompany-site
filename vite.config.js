@@ -8,52 +8,28 @@ const esc = (s) =>
 
 const host = (url) => new URL(url).host.replace(/^www\./, '')
 
-// 준비 중인 브랜드(soon: true)는 사이트가 없으니 링크 없이 그린다. 로고가 없으면 이름을 글자로.
-function renderSoon(b) {
-  return `
-        <li>
-          <div class="brand brand--soon">
-            <span class="nc-chip brand__chip">준비 중</span>
-            ${
-              b.logo
-                ? `<div class="brand__head">${
-                    b.symbol
-                      ? `<picture class="brand__sym">${
-                          b.symbolDark ? `<source srcset="${esc(b.symbolDark)}" media="(prefers-color-scheme: dark)">` : ''
-                        }<img src="${esc(b.symbol)}" alt="" width="48" height="48"></picture>`
-                      : ''
-                  }<picture class="brand__logo">
-              <source srcset="${esc(b.logoDark)}" media="(prefers-color-scheme: dark)">
-              <img src="${esc(b.logo)}" alt="${esc(b.name)}" height="32">
-            </picture></div>`
-                : `<span class="brand__name">${esc(b.name)}</span>`
-            }
-            ${b.what ? `<span class="brand__what">${esc(b.what)}${b.nameKo ? ` · ${esc(b.nameKo)}` : ''}</span>` : ''}
-            <span class="brand__note">${esc(b.note)}</span>
-          </div>
-        </li>`
+// 브랜드 칸 하나. 열린 브랜드와 준비 중인 브랜드(soon: true)가 같은 짜임을 쓴다:
+// 심볼 + 워드마크 → 꼬리표 → 설명 → 맨 아래 줄(사이트 링크, 또는 '준비 중'). 그래서 칸끼리 높이가 맞는다.
+const pic = (cls, src, dark, alt, size) =>
+  `<picture class="${cls}">${dark ? `<source srcset="${esc(dark)}" media="(prefers-color-scheme: dark)">` : ''}` +
+  `<img src="${esc(src)}" alt="${esc(alt)}" ${size}></picture>`
+
+function renderBrand(b) {
+  const head = b.logo
+    ? `<div class="brand__head">${b.symbol ? pic('brand__sym', b.symbol, b.symbolDark, '', 'width="48" height="48"') : ''}${pic(
+        'brand__logo', b.logo, b.logoDark, b.name, 'height="32"')}</div>`
+    : `<span class="brand__name">${esc(b.name)}</span>`
+  const what = b.what ? `<span class="brand__what">${esc(b.what)}${b.nameKo ? ` · ${esc(b.nameKo)}` : ''}</span>` : ''
+  const foot = b.soon
+    ? `<span class="brand__foot brand__soon">준비 중</span>`
+    : `<span class="brand__foot brand__url">${esc(host(b.url))}<span aria-hidden="true"> ↗</span></span>`
+  const inner = `${head}${what}<span class="brand__note">${esc(b.note)}</span>${foot}`
+  return b.soon || !b.url
+    ? `\n        <li><div class="brand brand--soon">${inner}</div></li>`
+    : `\n        <li><a class="brand" href="${esc(b.url)}" rel="noopener">${inner}</a></li>`
 }
 
-function renderBrands(brands) {
-  return brands
-    .map((b) =>
-      b.soon
-        ? renderSoon(b)
-        : `
-        <li>
-          <a class="brand" href="${esc(b.url)}" rel="noopener">
-            <picture class="brand__logo">
-              <source srcset="${esc(b.logoDark)}" media="(prefers-color-scheme: dark)">
-              <img src="${esc(b.logo)}" alt="${esc(b.name)}" height="32">
-            </picture>
-            <span class="brand__what">${esc(b.what)} · ${esc(b.nameKo)}</span>
-            <span class="brand__note">${esc(b.note)}</span>
-            <span class="brand__url">${esc(host(b.url))}<span aria-hidden="true"> ↗</span></span>
-          </a>
-        </li>`,
-    )
-    .join('')
-}
+const renderBrands = (brands) => brands.map(renderBrand).join('')
 
 function renderFacts(c) {
   const base = `${esc(c.name)} (${esc(c.nameEn)})`
