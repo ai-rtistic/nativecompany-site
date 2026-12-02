@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{HEAD}}
+</head>
+<body>
+{{NAV}}
+
+<main id="main">
+  <header class="stage phero">
+    <p class="eyebrow">인재 채용</p>
+    <h1>함께 만들 사람.</h1>
+    <p class="sub">작게, 직접, AI로 일합니다.</p>
+  </header>
+
+  <!-- 일하는 방식 -->
+  <section class="sec" aria-labelledby="how-t">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow">여기서 일한다는 것</p>
+        <h2 class="display" id="how-t">회의보다 결과물.</h2>
+      </div>
+      <ul class="ways">
+        <li class="way reveal"><span class="way__k">AI로 먼저</span><p class="way__t">모든 일을 AI로 먼저 해 봅니다.</p><p class="way__p">문서도, 기획도, 만드는 일도. AI를 쓰는 게 일하는 기본값입니다.</p></li>
+        <li class="way reveal" style="--d:.1s"><span class="way__k">직접</span><p class="way__t">고객을 직접 만납니다.</p><p class="way__p">전달받지 않습니다. 만드는 사람이 쓰는 사람의 말을 직접 듣습니다.</p></li>
+        <li class="way reveal" style="--d:.2s"><span class="way__k">끝까지</span><p class="way__t">한 사람이 처음부터 끝까지.</p><p class="way__p">작은 팀이라, 맡은 일은 처음부터 끝까지 한 사람이 봅니다.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 찾는 사람 -->
+  <section class="sec sec--soft" aria-labelledby="who-t">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow">찾는 사람</p>
+        <h2 class="display" id="who-t">이런 분과 이야기하고 싶습니다.</h2>
+      </div>
+      <div class="roles">
+        <article class="role reveal">
+          <div class="role__brand">
+            <picture class="s"><source srcset="/logos/symbol-ink.svg" media="(prefers-color-scheme: dark)"><img src="/logos/symbol-white.svg" alt="" width="44" height="44"></picture>
+            <picture class="w"><source srcset="/logos/native-campus-white.svg" media="(prefers-color-scheme: dark)"><img src="/logos/native-campus.svg" alt="native campus" height="22"></picture>
+          </div>
+          <h3>현업 강사 파트너</h3>
+          <p>자기 분야의 현업에서 AI를 실제로 쓰고 있는 분. 기업 담당자와 직접 커리큘럼을 짜고, 그대로 가르칩니다.</p>
+          <a class="more" href="{{MAIL:지원 · 현업 강사 파트너}}">지원하기<span aria-hidden="true"> ›</span></a>
+        </article>
+        <article class="role reveal" style="--d:.1s">
+          <div class="role__brand">
+            <picture class="s"><source srcset="/logos/native-worlds-symbol.svg" media="(prefers-color-scheme: dark)"><img src="/logos/native-worlds-symbol-white.svg" alt="" width="44" height="44"></picture>
+            <picture class="w"><source srcset="/logos/native-worlds-white.svg" media="(prefers-color-scheme: dark)"><img src="/logos/native-worlds.svg" alt="native worlds" height="22"></picture>
+          </div>
+          <h3>크리에이터 · 개발자</h3>
+          <p>게임, 캐릭터, 아이들이 직접 해 보는 콘텐츠를 AI로 만들고 싶은 분. 기획, 캐릭터, 개발, 어느 쪽이든.</p>
+          <a class="more" href="{{MAIL:지원 · native worlds}}">지원하기<span aria-hidden="true"> ›</span></a>
+        </article>
+      </div>
+      <p class="status reveal">지금 공고 중인 자리는 없습니다. 위 분야라면 언제든 먼저 연락 주세요. 상시로 받습니다.</p>
+    </div>
+  </section>
+
+  <!-- 지원 방법 -->
+  <section class="sec" aria-labelledby="apply-t">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow">지원 방법</p>
+        <h2 class="display" id="apply-t">메일 한 통이면 됩니다.</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><b>보내기</b><p>자기소개와 작업물(링크도 좋습니다)을 메일로 보내 주세요. 형식은 자유입니다.</p></li>
+        <li class="reveal" style="--d:.1s"><b>읽기</b><p>보내 주신 내용을 직접 읽고 답장 드립니다.</p></li>
+        <li class="reveal" style="--d:.2s"><b>이야기</b><p>함께할 수 있을 것 같으면 만나서 이야기합니다.</p></li>
+      </ol>
+      <div class="mailbig reveal" style="margin-top:clamp(64px,8vw,104px)">
+        <a class="addr" href="{{MAIL:지원}}">{{EMAIL}}</a>
+        <div class="row">
+          <a class="btn btn--blue" href="{{MAIL:지원}}">메일 쓰기</a>
+          <button class="btn btn--line" type="button" data-copy="{{EMAIL}}"><span data-copy-label>주소 복사</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+<script src="/favicon-blink.js" defer></script>
+</body>
+</html>

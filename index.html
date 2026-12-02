@@ -2,64 +2,82 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{TITLE}}</title>
-<meta name="description" content="{{DESCRIPTION}}">
-<link rel="canonical" href="{{URL}}">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#000000">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="native company">
-<meta property="og:title" content="{{TITLE}}">
-<meta property="og:description" content="{{DESCRIPTION}}">
-<meta property="og:url" content="{{URL}}">
-<meta property="og:image" content="{{URL}}icon-512.png">
-<meta property="og:locale" content="ko_KR">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/Pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/src/style.css">
-<script type="application/ld+json">{{JSONLD}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{HEAD}}
+{{JSONLD}}
 </head>
 <body>
+{{NAV}}
 
-<header class="nc-stage hero">
-  <div class="nc-stage__logo"><img src="/logos/native-company-white.svg" alt="native company" width="219" height="28"></div>
-  <h1 class="nc-stage__title">모든 것을 AI로.<span class="nc-cursor nc-cursor--once" aria-hidden="true"></span></h1>
-</header>
+<main id="main">
+  <!-- 1. 한 장면, 한 문장 -->
+  <section class="stage hero" aria-labelledby="hero-t">
+    <h1 class="hero__title" id="hero-t">모든 것을 AI로.<span class="nc-cursor nc-cursor--once" aria-hidden="true"></span></h1>
+    <p class="hero__hint" aria-hidden="true">native company</p>
+  </section>
 
-<main>
-  <section class="spec" id="brands" aria-labelledby="brands-h">
-    <div class="wrap spec__grid">
-      <div class="spec__title">
-        <h2 id="brands-h">브랜드</h2>
-        <p class="caption">네이티브컴퍼니가 만들고 운영하는 브랜드입니다.</p>
+  <!-- 2. 선언: 스크롤하면 단어가 켜진다 -->
+  <section class="stage lightup" aria-label="우리가 믿는 것">
+    <div class="wrap">
+      <p>{{WORDS:우리는 AI를 덧붙이지 않습니다. 처음부터 AI로 시작합니다. 배우는 일도, 노는 일도, 일하는 방식도.}}</p>
+    </div>
+  </section>
+
+  <!-- 3. 브랜드 -->
+  <section class="sec" aria-labelledby="brands-t">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow">브랜드</p>
+        <h2 class="display" id="brands-t">두 개의 브랜드.<br>하나의 생각.</h2>
       </div>
-      <ul class="brands spec__body">{{BRANDS}}
+      <div class="ptiles">{{BRAND_TILES}}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 일하는 방식 -->
+  <section class="sec sec--soft" aria-labelledby="ways-t">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow">일하는 방식</p>
+        <h2 class="display" id="ways-t">세 가지만 지킵니다.</h2>
+      </div>
+      <ul class="ways">
+        <li class="way reveal"><span class="way__k">처음부터 AI로</span><p class="way__t">AI를 덧붙이지 않습니다.</p><p class="way__p">모든 일을 AI로 먼저 해 봅니다. 그래서 무엇이 되고 무엇이 안 되는지 압니다.</p></li>
+        <li class="way reveal" style="--d:.1s"><span class="way__k">직접</span><p class="way__t">중간은 없습니다.</p><p class="way__p">만드는 사람이 고객과 사용자를 직접 만납니다. 대행도, 전달도 없습니다.</p></li>
+        <li class="way reveal" style="--d:.2s"><span class="way__k">하나</span><p class="way__t">하나만 남깁니다.</p><p class="way__p">고민되면 뺍니다. 남은 하나를 끝까지 책임집니다.</p></li>
       </ul>
     </div>
   </section>
 
-  <section class="spec spec--soft" id="company" aria-labelledby="company-h">
-    <div class="wrap spec__grid">
-      <h2 class="spec__title" id="company-h">사업자 정보</h2>
-      <ul class="nc-facts spec__body">{{FACTS}}
-      </ul>
+  <!-- 5. 소식 -->
+  <section class="sec" aria-labelledby="news-t">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow">소식</p>
+        <h2 class="display" id="news-t">새로운 것.</h2>
+      </div>
+      {{NEWS:2}}
+      <p class="sec__foot reveal"><a class="more" href="/newsroom/">모든 소식 보기<span aria-hidden="true"> ›</span></a></p>
+    </div>
+  </section>
+
+  <!-- 6. 함께 -->
+  <section class="sec sec--tight" aria-label="채용과 문의">
+    <div class="wrap duo">
+      <a class="duo__tile duo__tile--blue reveal" href="/careers/">
+        <h3>함께 만들 사람을<br>찾습니다.</h3>
+        <p>인재 채용 <span class="arrow" aria-hidden="true">→</span></p>
+      </a>
+      <a class="duo__tile duo__tile--soft reveal" href="/contact/" style="--d:.1s">
+        <h3>무엇이든<br>물어보세요.</h3>
+        <p>문의하기 <span class="arrow" aria-hidden="true">→</span></p>
+      </a>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot__row">
-    <picture class="foot__logo">
-      <source srcset="/logos/native-company-white.svg" media="(prefers-color-scheme: dark)">
-      <img src="/logos/native-company.svg" alt="native company" width="124" height="16">
-    </picture>
-    <p class="caption">© {{YEAR}} {{NAME}}</p>
-  </div>
-</footer>
-
+{{FOOTER}}
 <script src="/favicon-blink.js" defer></script>
 </body>
 </html>

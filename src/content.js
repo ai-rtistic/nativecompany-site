@@ -1,14 +1,46 @@
-// native company 회사 페이지의 내용. 문구·사업자 정보·브랜드는 여기만 고친다.
-// 빌드할 때 vite.config.js가 이 값을 index.html에 박아 넣는다(자바스크립트 없이도 보이게).
+// native company 사이트의 내용. 사업자 정보·브랜드·소식·페이지 제목은 여기만 고친다.
+// 빌드할 때 vite.config.js가 이 값을 각 페이지 HTML에 박아 넣는다(자바스크립트 없이도 보이게).
+// 원칙: 사실만 쓴다. 없는 채용 공고·실적·숫자를 만들지 않는다. 유쳐(uture)는 언급하지 않는다(오너: 조용히 넘어간다).
 
 export const site = {
-  url: 'https://nativecompany.kr/',
-  title: 'native company 네이티브컴퍼니',
-  description:
-    '모든 것을 AI로. native company(네이티브컴퍼니)가 운영하는 브랜드와 사업자 정보입니다.',
+  url: 'https://nativecompany.kr',
+  name: 'native company',
 }
 
-// 사업자 정보 — 2026-12-02 오너 확인. 값은 유쳐 사이트(www.uture.kr) 표기와 같다.
+// 페이지마다 제목·설명(검색·공유 미리보기). 키는 경로.
+export const pages = {
+  '/': {
+    title: 'native company 네이티브컴퍼니',
+    description:
+      '모든 것을 AI로. native company(네이티브컴퍼니)는 기업 AI 교육 native campus와 인터랙티브 AI 콘텐츠 native worlds를 만듭니다.',
+  },
+  '/about/': {
+    title: '회사 소개 — native company',
+    description: 'native company는 AI 네이티브 회사입니다. 이름에 담은 뜻, 일하는 방식, 회사 정보.',
+  },
+  '/brands/': {
+    title: '브랜드 — native company',
+    description: '기업 AI 교육 native campus, 인터랙티브 AI 콘텐츠 native worlds.',
+  },
+  '/careers/': {
+    title: '인재 채용 — native company',
+    description: 'native company와 함께 만들 사람을 찾습니다. 상시 지원.',
+  },
+  '/newsroom/': {
+    title: '소식 — native company',
+    description: 'native company의 소식과 로고·이름 표기 자료.',
+  },
+  '/contact/': {
+    title: '문의 — native company',
+    description: '교육, 제휴, 취재, 채용. 용건에 맞게 메일을 보내 주세요.',
+  },
+  '/404': {
+    title: '페이지를 찾을 수 없습니다 — native company',
+    description: '찾으시는 페이지가 없습니다.',
+  },
+}
+
+// 사업자 정보 — 2026-12-02 오너 확인. 값은 기존 사업자 표기와 같다.
 // 상호 정정 신고 전이라 옛 상호를 함께 적는다. 정정이 끝나면 formerName을 ''로 비운다.
 export const company = {
   name: '네이티브컴퍼니',
@@ -17,36 +49,54 @@ export const company = {
   ceo: '이재준',
   bizId: '766-17-02203',
   address: '서울특별시 용산구 원효로 115(원효로3가)',
-  email: 'contact@nativecompany.kr',
+  email: 'contact@nativecompany.kr', // 메일 받기는 도메인 연결 때 설정해야 한다
 }
 
-// 브랜드 목록 — 브랜드가 늘면 객체 하나를 더한다. 칸 배치는 알아서 맞춰진다.
-// logo / logoDark: public/ 아래 경로. 밝은 바탕용과 어두운 바탕(다크 모드)용.
-// 준비 중인 사업은 soon: true, name, note(로고가 있으면 logo·logoDark도). 링크 없이 '준비 중' 칸. 열면 일반 칸으로 바꾼다.
+// 브랜드 — 브랜드가 늘면 객체 하나를 더한다. 홈·브랜드 페이지·바닥글이 함께 바뀐다.
+// soon: true면 '준비 중'(링크 없음). logo/symbol: 밝은 바탕용, *Dark: 어두운 바탕용.
 export const brands = [
   {
+    id: 'campus',
+    tone: 'paper', // 홈 칸의 바탕: paper(종이) | stage(검정)
     name: 'native campus',
     nameKo: '네이티브캠퍼스',
     what: '기업 AI 교육',
-    note: '현업 강사가 기업 담당자와 직접 커리큘럼을 짜고, 그대로 가르칩니다.',
+    line: '현업 강사가 기업 담당자와 직접 커리큘럼을 짜고, 그대로 가르칩니다.',
     url: 'https://nativecampus.com',
     logo: '/logos/native-campus.svg',
     logoDark: '/logos/native-campus-white.svg',
-    symbol: '/logos/symbol-white.svg', // 가족 심볼(n + 블록 커서). 밝은 바탕 흰 타일
+    symbol: '/logos/symbol-white.svg', // 가족 심볼(n + 블록 커서)
     symbolDark: '/logos/symbol-ink.svg',
   },
   {
-    // 2026-12-03 오너 결정: 게임·AI 인플루언서·아동 콘텐츠를 묶는 콘텐츠 스튜디오 브랜드. 도메인은 아직 없음.
+    // 2026-12-03 오너: 게임·AI 캐릭터·아이 콘텐츠. AI 자체가 살아 숨 쉬는 인터랙티브 콘텐츠.
     // 로고(애플식): 워드마크는 가족 규칙 그대로, 심볼은 토성(밝은 바탕 T4 · 어두운 바탕 T1).
-    // 문구(오너): AI와 함께 만드는 게 아니라, AI 자체가 살아 숨 쉬는 인터랙티브 콘텐츠. 회사 페이지라 사업 소개로 담백하게.
+    id: 'worlds',
+    tone: 'stage',
     soon: true,
     name: 'native worlds',
     nameKo: '네이티브월즈',
     what: '게임 · AI 캐릭터 · 아이 콘텐츠',
-    note: 'AI가 살아 숨 쉬는 인터랙티브 콘텐츠를 만듭니다.',
+    line: 'AI가 살아 숨 쉬는 인터랙티브 콘텐츠를 만듭니다.',
     logo: '/logos/native-worlds.svg',
     logoDark: '/logos/native-worlds-white.svg',
     symbol: '/logos/native-worlds-symbol-white.svg',
     symbolDark: '/logos/native-worlds-symbol.svg',
+  },
+]
+
+// 소식 — 최신이 위. 사실만.
+export const news = [
+  {
+    date: '2026-12-03',
+    tag: '브랜드',
+    title: 'native worlds를 준비합니다',
+    body: '네이티브컴퍼니의 두 번째 브랜드입니다. AI가 살아 숨 쉬는 인터랙티브 콘텐츠를 만듭니다. 게임, AI 캐릭터, 아이들이 직접 해 보는 콘텐츠가 그 시작입니다.',
+  },
+  {
+    date: '2026-12-02',
+    tag: '회사',
+    title: '아이솔은 네이티브컴퍼니가 됩니다',
+    body: '개인사업자 아이솔의 새 이름은 네이티브컴퍼니(native company)입니다. 상호 변경 신고를 진행하고 있습니다. 대표자와 사업자등록번호는 그대로입니다.',
   },
 ]

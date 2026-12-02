@@ -1,94 +1,230 @@
 import { defineConfig } from 'vite'
 import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 
-const contentFile = fileURLToPath(new URL('./src/content.js', import.meta.url))
+// 여러 페이지 정적 사이트. 각 페이지 HTML의 {{자리}}를 src/content.js 값으로 빌드 때 채운다.
+// 결과물은 순수 정적 HTML이라 자바스크립트가 없어도 내용이 다 보인다.
+
+const root = fileURLToPath(new URL('.', import.meta.url))
+const contentFile = resolve(root, 'src/content.js')
+const PAGES = ['index.html', 'about/index.html', 'brands/index.html', 'careers/index.html', 'newsroom/index.html', 'contact/index.html', '404.html']
 
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
-
 const host = (url) => new URL(url).host.replace(/^www\./, '')
+const dot = (d) => d.replaceAll('-', '. ')
 
-// 브랜드 칸 하나. 열린 브랜드와 준비 중인 브랜드(soon: true)가 같은 짜임을 쓴다:
-// 심볼 + 워드마크 → 꼬리표 → 설명 → 맨 아래 줄(사이트 링크, 또는 '준비 중'). 그래서 칸끼리 높이가 맞는다.
-const pic = (cls, src, dark, alt, size) =>
-  `<picture class="${cls}">${dark ? `<source srcset="${esc(dark)}" media="(prefers-color-scheme: dark)">` : ''}` +
-  `<img src="${esc(src)}" alt="${esc(alt)}" ${size}></picture>`
+const NAV = [
+  ['/about/', '회사'],
+  ['/brands/', '브랜드'],
+  ['/careers/', '인재 채용'],
+  ['/newsroom/', '소식'],
+  ['/contact/', '문의'],
+]
 
-function renderBrand(b) {
-  const head = b.logo
-    ? `<div class="brand__head">${b.symbol ? pic('brand__sym', b.symbol, b.symbolDark, '', 'width="48" height="48"') : ''}${pic(
-        'brand__logo', b.logo, b.logoDark, b.name, 'height="32"')}</div>`
-    : `<span class="brand__name">${esc(b.name)}</span>`
-  const what = b.what ? `<span class="brand__what">${esc(b.what)}${b.nameKo ? ` · ${esc(b.nameKo)}` : ''}</span>` : ''
-  const foot = b.soon
-    ? `<span class="brand__foot brand__soon">준비 중</span>`
-    : `<span class="brand__foot brand__url">${esc(host(b.url))}<span aria-hidden="true"> ↗</span></span>`
-  const inner = `${head}${what}<span class="brand__note">${esc(b.note)}</span>${foot}`
-  return b.soon || !b.url
-    ? `\n        <li><div class="brand brand--soon">${inner}</div></li>`
-    : `\n        <li><a class="brand" href="${esc(b.url)}" rel="noopener">${inner}</a></li>`
-}
+// 밝은 바탕용·어두운 바탕용 이미지를 테마에 따라 바꿔 보여 준다.
+const pic = (cls, light, dark, alt, attrs) =>
+  `<picture class="${cls}">${dark ? `<source srcset="${esc(dark)}" media="(prefers-color-scheme: dark)">` : ''}<img src="${esc(light)}" alt="${esc(alt)}" ${attrs}></picture>`
+const img = (cls, src, alt, attrs) => `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`
 
-const renderBrands = (brands) => brands.map(renderBrand).join('')
+function makeRender({ site, pages, company, brands, news }, path) {
+  const mail = (subject) => `mailto:${company.email}${subject ? `?subject=${encodeURIComponent(`[${subject}] `)}` : ''}`
+  const page = pages[path] || pages['/']
 
-function renderFacts(c) {
-  const base = `${esc(c.name)} (${esc(c.nameEn)})`
-  const name = c.formerName ? `${base} <span class="former">구 ${esc(c.formerName)}</span>` : base
-  const rows = [
-    ['상호', name],
-    ['대표자', esc(c.ceo)],
-    ['사업자등록번호', esc(c.bizId)],
-    ['주소', esc(c.address)],
-    ['메일', `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`],
-  ]
-  return rows.map(([k, v]) => `\n          <li><span>${k}</span><span>${v}</span></li>`).join('')
-}
-
-function renderJsonLd(site, c, brands) {
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: c.nameEn,
-    alternateName: [c.name, c.formerName].filter(Boolean),
-    legalName: c.name,
-    url: site.url,
-    logo: new URL('/icon-512.png', site.url).href,
-    email: c.email,
-    taxID: c.bizId,
-    founder: { '@type': 'Person', name: c.ceo },
-    address: { '@type': 'PostalAddress', addressCountry: 'KR', streetAddress: c.address },
-    brand: brands.filter((b) => !b.soon).map((b) => ({ '@type': 'Brand', name: b.name, url: b.url })),
+  const head = () => {
+    const url = path === '/404' ? site.url + '/' : site.url + path
+    return `<title>${esc(page.title)}</title>
+<meta name="description" content="${esc(page.description)}">
+<link rel="canonical" href="${esc(url)}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:title" content="${esc(page.title)}">
+<meta property="og:description" content="${esc(page.description)}">
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:image" content="${esc(site.url)}/icon-512.png">
+<meta property="og:locale" content="ko_KR">${path === '/404' ? '\n<meta name="robots" content="noindex">' : ''}
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/src/style.css">
+<script type="module" src="/src/site.js"></script>`
   }
-  return JSON.stringify(data).replace(/</g, '\\u003c')
+
+  const cur = (href) => (path === href ? ' aria-current="page"' : '')
+
+  const nav = () => `<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="gnav" data-gnav>
+  <nav class="gnav__in" aria-label="주 메뉴">
+    <a class="gnav__logo" href="/" aria-label="native company 홈"${cur('/')}>${img('', '/logos/native-company-white.svg', '', 'width="132" height="17"')}</a>
+    <ul class="gnav__links">${NAV.map(([h, l]) => `<li><a href="${h}"${cur(h)}>${l}</a></li>`).join('')}</ul>
+    <button class="gnav__menu" type="button" aria-expanded="false" aria-controls="gmenu" aria-label="메뉴 열기"><span></span><span></span></button>
+  </nav>
+</header>
+<!-- 상단 메뉴 밖에 둔다: backdrop-filter가 fixed 자식의 기준 상자가 되어 메뉴가 잘린다 -->
+<div class="gmenu" id="gmenu" hidden>
+  <ul>${NAV.map(([h, l], i) => `<li style="--i:${i}"><a href="${h}"${cur(h)}>${l}</a></li>`).join('')}</ul>
+</div>`
+
+  const bizLine = () => {
+    const name = company.formerName ? `${esc(company.name)}(구 ${esc(company.formerName)})` : esc(company.name)
+    return [
+      `상호 ${name}`,
+      `대표 ${esc(company.ceo)}`,
+      `사업자등록번호 ${esc(company.bizId)}`,
+      esc(company.address),
+      `<a href="${mail('')}">${esc(company.email)}</a>`,
+    ]
+      .map((s) => `<span>${s}</span>`)
+      .join('')
+  }
+
+  const footer = () => `<footer class="gfoot">
+  <div class="wrap">
+    <div class="gfoot__top">
+      <a href="/" class="gfoot__logo" aria-label="native company 홈">${pic('', '/logos/native-company.svg', '/logos/native-company-white.svg', '', 'width="140" height="18"')}</a>
+      <p class="gfoot__motto">모든 것을 AI로.</p>
+    </div>
+    <div class="gfoot__cols">
+      <div><h2>회사</h2><ul><li><a href="/about/">회사 소개</a></li><li><a href="/careers/">인재 채용</a></li><li><a href="/newsroom/">소식</a></li><li><a href="/newsroom/#kit">로고 자료</a></li></ul></div>
+      <div><h2>브랜드</h2><ul>${brands
+        .map((b) =>
+          b.soon || !b.url
+            ? `<li><a href="/brands/#${b.id}">${esc(b.name)}</a> <span class="gfoot__soon">준비 중</span></li>`
+            : `<li><a href="${esc(b.url)}" rel="noopener">${esc(b.name)}<span aria-hidden="true"> ↗</span></a></li>`,
+        )
+        .join('')}</ul></div>
+      <div><h2>문의</h2><ul><li><a href="/contact/">용건별 문의</a></li><li><a href="${mail('')}">${esc(company.email)}</a></li></ul></div>
+    </div>
+    <div class="gfoot__biz">${bizLine()}</div>
+    <p class="gfoot__copy">© ${new Date().getFullYear()} ${esc(company.name)}</p>
+  </div>
+</footer>`
+
+  // 홈의 브랜드 칸: tone이 paper면 종이(테마 따라감), stage면 검정 무대
+  const brandTiles = () =>
+    brands
+      .map((b) => {
+        const stage = b.tone === 'stage'
+        const sym = stage
+          ? img('ptile__sym', b.symbolDark, '', 'width="64" height="64"')
+          : pic('ptile__sym', b.symbol, b.symbolDark, '', 'width="64" height="64"')
+        const word = stage
+          ? img('ptile__word', b.logoDark, b.name, 'height="40"')
+          : pic('ptile__word', b.logo, b.logoDark, b.name, 'height="40"')
+        const ext =
+          b.url && !b.soon
+            ? `<a class="more" href="${esc(b.url)}" rel="noopener">${esc(host(b.url))}<span aria-hidden="true"> ↗</span></a>`
+            : `<span class="soon">준비 중</span>`
+        return `
+      <article class="ptile ptile--${stage ? 'stage' : 'paper'} reveal" id="tile-${b.id}">
+        <div class="ptile__head">${sym}</div>
+        ${word}
+        <p class="ptile__what">${esc(b.what)}</p>
+        <p class="ptile__line">${esc(b.line)}</p>
+        <p class="ptile__links"><a class="more" href="/brands/#${b.id}">자세히 보기<span aria-hidden="true"> ›</span></a>${ext}</p>
+      </article>`
+      })
+      .join('')
+
+  const facts = () => {
+    const base = `${esc(company.name)} (${esc(company.nameEn)})`
+    const rows = [
+      ['상호', company.formerName ? `${base} <span class="former">구 ${esc(company.formerName)}</span>` : base],
+      ['대표자', esc(company.ceo)],
+      ['사업자등록번호', esc(company.bizId)],
+      ['주소', esc(company.address)],
+      ['메일', `<a href="${mail('')}">${esc(company.email)}</a>`],
+    ]
+    return `<ul class="nc-facts facts">${rows.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join('')}</ul>`
+  }
+
+  const newsList = (limit) =>
+    `<ol class="news">${news
+      .slice(0, limit || news.length)
+      .map(
+        (n) => `
+      <li class="news__item reveal" id="n-${n.date}">
+        <p class="news__meta"><time datetime="${n.date}">${dot(n.date)}</time><span>${esc(n.tag)}</span></p>
+        <h3 class="news__title">${esc(n.title)}</h3>
+        <p class="news__body">${esc(n.body)}</p>
+      </li>`,
+      )
+      .join('')}
+    </ol>`
+
+  // 스크롤하면 단어가 차례로 켜지는 문장
+  const words = (text) =>
+    text
+      .split(' ')
+      .map((w) => `<span>${esc(w)}</span>`)
+      .join(' ')
+
+  const jsonld = () => {
+    const data = {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: company.nameEn,
+      alternateName: [company.name, company.formerName].filter(Boolean),
+      legalName: company.name,
+      url: site.url,
+      logo: site.url + '/icon-512.png',
+      email: company.email,
+      taxID: company.bizId,
+      founder: { '@type': 'Person', name: company.ceo },
+      address: { '@type': 'PostalAddress', addressCountry: 'KR', streetAddress: company.address },
+      brand: brands.filter((b) => !b.soon).map((b) => ({ '@type': 'Brand', name: b.name, url: b.url })),
+    }
+    return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
+  }
+
+  return {
+    HEAD: head,
+    NAV: nav,
+    FOOTER: footer,
+    BRAND_TILES: brandTiles,
+    FACTS: facts,
+    NEWS: (n) => newsList(n ? Number(n) : 0),
+    WORDS: words,
+    MAIL: (s) => mail(s),
+    EMAIL: () => esc(company.email),
+    JSONLD: jsonld,
+  }
 }
 
-// content.js의 값을 index.html의 {{자리}}에 채운다. 결과물은 순수 정적 HTML.
+function pathOf(ctxPath) {
+  let p = ctxPath.split('?')[0].replace(/index\.html$/, '')
+  if (p.endsWith('404.html')) return '/404'
+  if (!p.endsWith('/')) p += '/'
+  return p
+}
+
 function contentPlugin() {
   return {
     name: 'nc-content',
-    async transformIndexHtml(html) {
-      const { site, company, brands } = await import(`${contentFile}?t=${Date.now()}`)
-      const fill = {
-        TITLE: esc(site.title),
-        DESCRIPTION: esc(site.description),
-        URL: esc(site.url),
-        BRANDS: renderBrands(brands),
-        FACTS: renderFacts(company),
-        JSONLD: renderJsonLd(site, company, brands),
-        NAME: esc(company.name),
-        YEAR: String(new Date().getFullYear()),
-      }
-      return html.replace(/\{\{(\w+)\}\}/g, (m, k) => {
-        if (!(k in fill)) throw new Error(`index.html에 모르는 자리 ${m}`)
-        return fill[k]
+    async transformIndexHtml(html, ctx) {
+      const data = await import(`${contentFile}?t=${Date.now()}`)
+      const r = makeRender(data, pathOf(ctx.path))
+      return html.replace(/\{\{(\w+)(?::([^}]*))?\}\}/g, (m, k, arg) => {
+        if (!(k in r)) throw new Error(`${ctx.path}: 모르는 자리 ${m}`)
+        return r[k](arg)
       })
     },
     handleHotUpdate({ file, server }) {
-      if (file === contentFile) server.ws.send({ type: 'full-reload' })
+      if (file === contentFile || file.endsWith('.html')) server.ws.send({ type: 'full-reload' })
     },
   }
 }
 
 export default defineConfig({
+  appType: 'mpa', // 여러 페이지: 없는 주소를 홈으로 돌리지 않는다
   plugins: [contentPlugin()],
+  build: {
+    rollupOptions: {
+      input: Object.fromEntries(PAGES.map((p) => [p.replace(/\/?index\.html$|\.html$/, '') || 'home', resolve(root, p)])),
+    },
+  },
 })
