@@ -8,13 +8,20 @@ const esc = (s) =>
 
 const host = (url) => new URL(url).host.replace(/^www\./, '')
 
-// 준비 중인 브랜드(soon: true)는 이름·사이트가 없으니 로고·링크 없이 글자 칸으로 그린다.
+// 준비 중인 브랜드(soon: true)는 사이트가 없으니 링크 없이 그린다. 로고가 없으면 이름을 글자로.
 function renderSoon(b) {
   return `
         <li>
           <div class="brand brand--soon">
             <span class="nc-chip brand__chip">준비 중</span>
-            <span class="brand__name">${esc(b.name)}</span>
+            ${
+              b.logo
+                ? `<picture class="brand__logo">
+              <source srcset="${esc(b.logoDark)}" media="(prefers-color-scheme: dark)">
+              <img src="${esc(b.logo)}" alt="${esc(b.name)}" height="32">
+            </picture>`
+                : `<span class="brand__name">${esc(b.name)}</span>`
+            }
             <span class="brand__note">${esc(b.note)}</span>
           </div>
         </li>`

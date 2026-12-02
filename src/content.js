@@ -22,7 +22,7 @@ export const company = {
 
 // 브랜드 목록 — 브랜드가 늘면 객체 하나를 더한다. 칸 배치는 알아서 맞춰진다.
 // logo / logoDark: public/ 아래 경로. 밝은 바탕용과 어두운 바탕(다크 모드)용.
-// 준비 중인 사업은 soon: true, name, note만 적는다(로고·링크 없이 '준비 중' 칸). 열면 일반 칸으로 바꾼다.
+// 준비 중인 사업은 soon: true, name, note(로고가 있으면 logo·logoDark도). 링크 없이 '준비 중' 칸. 열면 일반 칸으로 바꾼다.
 export const brands = [
   {
     name: 'native campus',
@@ -35,8 +35,11 @@ export const brands = [
   },
   {
     // 2026-12-03 오너 결정: 게임·AI 인플루언서·아동 콘텐츠를 묶는 콘텐츠 스튜디오 브랜드. 도메인·로고는 아직 없음.
+    // 로고 확정 2026-12-03(애플식): 워드마크는 가족 규칙 그대로, 개성은 심볼(행성+달)·움직임·콘텐츠가 맡는다.
     soon: true,
     name: 'native worlds',
     note: 'AI로 만드는 게임, 캐릭터, 아이들이 직접 해 보는 콘텐츠.',
+    logo: '/logos/native-worlds.svg',
+    logoDark: '/logos/native-worlds-white.svg',
   },
 ]
