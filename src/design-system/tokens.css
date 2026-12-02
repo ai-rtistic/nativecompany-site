@@ -1,0 +1,68 @@
+/* native company — generated from design-system/project/tokens.json */
+:root, [data-theme="light"] {
+  --surface: #ffffff;
+  --surface-soft: #f4f5f7;
+  --surface-raised: #ffffff;
+  --ink: #0b0b0c;
+  --ink-muted: #6b6e76;
+  --line: #e4e6ea;
+  --stage: #000000;
+  --on-stage: #f4f5f7;
+  --on-stage-muted: #8e9199;
+  --native-blue: #2b5bff;
+  --on-blue: #ffffff;
+  --blue-soft: #e9eeff;
+  --signal-no: #d93036;
+  --focus-ring: var(--native-blue);
+}
+[data-theme="dark"] {
+  --surface: #0b0b0c;
+  --surface-soft: #141517;
+  --surface-raised: #1a1b1e;
+  --ink: #f4f5f7;
+  --ink-muted: #9a9da5;
+  --line: #2a2b2f;
+  --blue-soft: #16204a;
+  --signal-no: #ff6369;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) {
+  --surface: #0b0b0c;
+  --surface-soft: #141517;
+  --surface-raised: #1a1b1e;
+  --ink: #f4f5f7;
+  --ink-muted: #9a9da5;
+  --line: #2a2b2f;
+  --blue-soft: #16204a;
+  --signal-no: #ff6369;
+} }
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+  --space-16: 128px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-icon: 22%;
+  --radius-pill: 999px;
+  --layout-max: 1240px;
+  --layout-columns: 12;
+  --layout-gutter: 24px;
+  --layout-margin: 16px;
+  --duration-blink: 1.2s;
+  --duration-reveal: 0.9s;
+  --duration-favicon: 0.65s;
+  --font-sans: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+.stage-hero { font-family: var(--font-sans); font-size: 120px; line-height: 1; font-weight: 650; letter-spacing: -0.045em; }
+.stage-title { font-family: var(--font-sans); font-size: 72px; line-height: 1.05; font-weight: 650; letter-spacing: -0.04em; }
+.title { font-family: var(--font-sans); font-size: 40px; line-height: 1.1; font-weight: 650; letter-spacing: -0.025em; }
+.heading { font-family: var(--font-sans); font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -0.02em; }
+.subtitle { font-family: var(--font-sans); font-size: 20px; line-height: 1.45; font-weight: 500; letter-spacing: -0.015em; }
+.body { font-family: var(--font-sans); font-size: 17px; line-height: 1.6; font-weight: 400; }
+.body-sm { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; font-weight: 400; }
+.caption { font-family: var(--font-sans); font-size: 13px; line-height: 1.45; font-weight: 500; }

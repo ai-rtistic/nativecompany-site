@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="{{URL}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="native company">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{URL}}icon-512.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/style.css">
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+
+<header class="nc-stage hero">
+  <div class="nc-stage__logo"><img src="/logos/native-company-white.svg" alt="native company" width="219" height="28"></div>
+  <h1 class="nc-stage__title">AI 네이티브 회사.<span class="nc-cursor nc-cursor--once" aria-hidden="true"></span></h1>
+  <p class="nc-stage__sub">현업 강사가 중간 단계 없이 기업 담당자와 직접 AI 교육을 짭니다.</p>
+</header>
+
+<main>
+  <section class="spec" id="about" aria-labelledby="about-h">
+    <div class="wrap spec__grid">
+      <h2 class="spec__title" id="about-h">소개</h2>
+      <div class="spec__body body">
+        <p>native company(네이티브컴퍼니)는 AI가 당연한 방식으로 일하는 법을 가르치는 회사입니다. 교육 대행사나 영업 같은 중간 단계 없이, 현업에 있는 강사가 기업 담당자와 직접 만나 그 회사만의 AI 교육을 짭니다.</p>
+        <p>이름의 ‘네이티브’는 원어민이 아니라 AI 네이티브라는 뜻입니다. 영어·어학교육은 하지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="spec" id="brands" aria-labelledby="brands-h">
+    <div class="wrap spec__grid">
+      <div class="spec__title">
+        <h2 id="brands-h">브랜드</h2>
+        <p class="caption">native company가 만들고 운영하는 브랜드입니다.</p>
+      </div>
+      <ul class="brands spec__body">{{BRANDS}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="spec spec--soft" id="company" aria-labelledby="company-h">
+    <div class="wrap spec__grid">
+      <h2 class="spec__title" id="company-h">사업자 정보</h2>
+      <ul class="nc-facts spec__body">{{FACTS}}
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <picture class="foot__logo">
+      <source srcset="/logos/native-company-white.svg" media="(prefers-color-scheme: dark)">
+      <img src="/logos/native-company.svg" alt="native company" width="124" height="16">
+    </picture>
+    <p class="caption">© {{YEAR}} {{NAME}}</p>
+  </div>
+</footer>
+
+<script src="/favicon-blink.js" defer></script>
+</body>
+</html>

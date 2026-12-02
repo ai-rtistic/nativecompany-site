@@ -1,0 +1,102 @@
+/* native company 회사 페이지 — 브랜드 가이드 1판(2026-12-02)의 토큰과 nc- 부품을 그대로 쓴다.
+   tokens.css·bundle.css는 brand-nativecampus/design-system에서 복사한 것(tokens의 @font-face 한 줄만 뺐다). */
+@import './design-system/tokens.css';
+@import './design-system/bundle.css';
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("/fonts/Pretendard-subset.woff2") format("woff2-variations");
+  font-weight: 45 920;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, p, ul { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: var(--native-blue); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+
+.wrap {
+  max-width: calc(var(--layout-max) + 2 * max(5vw, var(--layout-margin)));
+  margin-inline: auto;
+  padding-inline: max(5vw, var(--layout-margin));
+}
+
+/* 무대: 첫 화면 한 장, 한 문장 */
+.hero {
+  min-height: min(78vh, 760px);
+  align-content: center;
+  padding-block: var(--space-16);
+}
+.hero .nc-stage__logo { margin-bottom: var(--space-3); }
+.hero .nc-stage__logo img { width: auto; }
+
+/* 사양서: 제목 왼쪽 4칸, 내용 오른쪽 8칸 */
+.spec { padding-block: var(--space-12); }
+.spec + .spec:not(.spec--soft) { padding-top: 0; }
+.spec--soft { background: var(--surface-soft); }
+.spec__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-3) var(--layout-gutter);
+}
+.spec__title { grid-column: 1 / span 4; }
+.spec__body { grid-column: 5 / span 8; }
+h2, .spec__title h2 { font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -.02em; }
+.spec__title .caption { color: var(--ink-muted); margin-top: var(--space-1); max-width: 18em; }
+.spec__body.body { display: grid; gap: var(--space-2); max-width: 40em; }
+.spec + .spec:not(.spec--soft) .spec__grid { border-top: 1px solid var(--line); padding-top: var(--space-12); }
+
+/* 브랜드 목록: 칸이 늘면 알아서 두 줄, 세 줄로 */
+.brands {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-2);
+}
+.brand {
+  height: 100%;
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand:hover { border-color: var(--ink-muted); }
+.brand__logo { margin-bottom: var(--space-3); }
+.brand__logo img { height: 32px; width: auto; }
+.brand__what { font-size: 13px; font-weight: 500; color: var(--ink-muted); }
+.brand__note { font-size: 15px; line-height: 1.55; }
+.brand__url { margin-top: var(--space-2); font-size: 15px; font-weight: 600; color: var(--native-blue); }
+
+/* 사업자 정보 */
+#company .nc-facts li { font-size: 17px; grid-template-columns: 9em minmax(0, 1fr); padding-block: 16px; }
+#company .nc-facts li > span:last-child { font-variant-numeric: tabular-nums; }
+.former { color: var(--ink-muted); margin-left: .35em; }
+
+/* 끝 */
+.foot { padding-block: var(--space-6); border-top: 1px solid var(--line); }
+.spec--soft + .foot, main:has(> .spec--soft:last-child) + .foot { border-top: 0; }
+.foot__row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.foot__logo img { height: 16px; width: auto; }
+.foot .caption { color: var(--ink-muted); }
+
+/* 어두운 바탕에서 파랑은 4:1이라 24px 미만 글자에 쓰지 않는다(가이드 색 규칙) */
+@media (prefers-color-scheme: dark) {
+  a, .brand__url { color: var(--ink); }
+  .brand__url { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+@media (max-width: 760px) {
+  .spec { padding-block: var(--space-8); }
+  .spec + .spec:not(.spec--soft) .spec__grid { padding-top: var(--space-8); }
+  .spec__title, .spec__body { grid-column: 1 / -1; }
+  .hero { padding-block: var(--space-12); min-height: 70vh; }
+  .brand { padding: var(--space-3); }
+  #company .nc-facts li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: 16px; }
+}
