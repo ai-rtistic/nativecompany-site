@@ -13,6 +13,7 @@ function setOpen(open) {
   btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기')
   nav.classList.toggle('is-open', open)
   document.documentElement.classList.toggle('no-scroll', open)
+  document.querySelectorAll('main, .gfoot, .skip').forEach((el) => (el.inert = open))
   if (open) {
     menu.hidden = false
     requestAnimationFrame(() => menu.classList.add('is-in'))
@@ -84,6 +85,20 @@ if (reduce || !('IntersectionObserver' in window)) {
     { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
   )
   reveals.forEach((el) => io.observe(el))
+}
+
+// ── 브랜드 페이지 보조 메뉴: 지금 보는 구역 표시 ──
+const sublinks = [...document.querySelectorAll('.subnav a[href^="#"]')]
+if (sublinks.length && 'IntersectionObserver' in window) {
+  const mark = (id) => sublinks.forEach((a) => (a.getAttribute('href') === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')))
+  const so = new IntersectionObserver(
+    (entries) => entries.forEach((en) => en.isIntersecting && mark(en.target.id)),
+    { rootMargin: '-45% 0px -50% 0px' },
+  )
+  sublinks.forEach((a) => {
+    const sec = document.querySelector(a.getAttribute('href'))
+    if (sec) so.observe(sec)
+  })
 }
 
 // ── 메일 주소 복사 ──

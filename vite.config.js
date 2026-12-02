@@ -195,6 +195,7 @@ function makeRender({ site, pages, company, brands, news }, path) {
     WORDS: words,
     MAIL: (s) => mail(s),
     EMAIL: () => esc(company.email),
+    ADDRESS: () => esc(company.address),
     JSONLD: jsonld,
   }
 }
