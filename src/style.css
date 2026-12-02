@@ -101,6 +101,18 @@ a { color: var(--native-blue); text-underline-offset: 3px; text-decoration-thick
   * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
 }
 
+/* ── 페이지 사이 전환: 하얗게 번쩍이지 않고 부드럽게 ── */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; animation-timing-function: var(--ease); }
+::view-transition-group(gnav) { animation: none; }
+.gnav { view-transition-name: gnav; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* ── 첫 문장 타이핑: 커서가 한 글자씩 쓴다(자바스크립트가 있을 때만) ── */
+.hero__title.is-typing { animation: none; text-align: left; }
+.hero__title.is-typing .nc-cursor { animation: none; opacity: 1; }
+.hero__title .typed { white-space: pre-wrap; }
+
 /* ── 공통 글자 ─────────────────────────────────── */
 .eyebrow { font-size: 14px; font-weight: 600; color: var(--ink-muted); letter-spacing: -.005em; }
 .display { font-size: clamp(36px, 5.2vw, 64px); font-weight: 650; letter-spacing: -.038em; line-height: 1.06; text-wrap: balance; }

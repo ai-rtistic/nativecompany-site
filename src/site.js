@@ -33,6 +33,41 @@ document.addEventListener('keydown', (e) => {
 })
 matchMedia('(min-width: 834px)').addEventListener('change', (e) => e.matches && setOpen(false))
 
+// ── 첫 문장: 파란 커서가 한 글자씩 쓴다. 다 쓰면 네 번 깜빡이고 멈춘다 ──
+// 자바스크립트가 없거나 움직임 줄이기면 문장이 처음부터 다 보인다. 화면 읽기 프로그램은 aria-label로 전체를 읽는다.
+const title = document.querySelector('.hero__title[data-type]')
+if (title && !reduce && title.firstChild?.nodeType === Node.TEXT_NODE) {
+  const textNode = title.firstChild
+  const full = textNode.textContent
+  const chars = [...full]
+  const typed = document.createElement('span')
+  typed.className = 'typed'
+  typed.setAttribute('aria-hidden', 'true')
+
+  document.fonts.ready.then(() => {
+    title.style.width = `${Math.ceil(title.getBoundingClientRect().width)}px` // 다 쓴 폭을 미리 잡아 글자가 밀리지 않게
+    title.setAttribute('aria-label', full)
+    textNode.replaceWith(typed)
+    title.classList.add('is-typing')
+    let i = 0
+    const step = () => {
+      typed.textContent = chars.slice(0, ++i).join('')
+      if (i < chars.length) {
+        const prev = chars[i - 1]
+        setTimeout(step, prev === ' ' ? 150 : prev === '.' ? 0 : 75 + Math.random() * 65)
+      } else {
+        setTimeout(() => {
+          title.classList.remove('is-typing')
+          title.style.width = ''
+          const cur = title.querySelector('.nc-cursor')
+          if (cur) cur.style.animationDelay = '.2s'
+        }, 300)
+      }
+    }
+    setTimeout(step, 700)
+  })
+}
+
 // ── 스크롤하면 장면이 떠오른다 ──
 const reveals = document.querySelectorAll('.reveal')
 if (reduce || !('IntersectionObserver' in window)) {
