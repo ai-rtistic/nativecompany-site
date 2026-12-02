@@ -205,13 +205,17 @@ function pathOf(ctxPath) {
 function contentPlugin() {
   return {
     name: 'nc-content',
-    async transformIndexHtml(html, ctx) {
-      const data = await import(`${contentFile}?t=${Date.now()}`)
-      const r = makeRender(data, pathOf(ctx.path))
-      return html.replace(/\{\{(\w+)(?::([^}]*))?\}\}/g, (m, k, arg) => {
-        if (!(k in r)) throw new Error(`${ctx.path}: 모르는 자리 ${m}`)
-        return r[k](arg)
-      })
+    // order: 'pre' — Vite가 <link>·<script>를 묶기 전에 자리를 채워야 빌드 결과가 /assets/를 가리킨다
+    transformIndexHtml: {
+      order: 'pre',
+      async handler(html, ctx) {
+        const data = await import(`${contentFile}?t=${Date.now()}`)
+        const r = makeRender(data, pathOf(ctx.path))
+        return html.replace(/\{\{(\w+)(?::([^}]*))?\}\}/g, (m, k, arg) => {
+          if (!(k in r)) throw new Error(`${ctx.path}: 모르는 자리 ${m}`)
+          return r[k](arg)
+        })
+      },
     },
     handleHotUpdate({ file, server }) {
       if (file === contentFile || file.endsWith('.html')) server.ws.send({ type: 'full-reload' })
