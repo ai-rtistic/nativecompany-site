@@ -33,7 +33,6 @@ a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; bor
 
 /* 사양서: 제목 왼쪽 4칸, 내용 오른쪽 8칸 */
 .spec { padding-block: var(--space-12); }
-.spec + .spec:not(.spec--soft) { padding-top: 0; }
 .spec--soft { background: var(--surface-soft); }
 .spec__grid {
   display: grid;
@@ -44,8 +43,6 @@ a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; bor
 .spec__body { grid-column: 5 / span 8; }
 h2, .spec__title h2 { font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -.02em; }
 .spec__title .caption { color: var(--ink-muted); margin-top: var(--space-1); max-width: 18em; }
-.spec__body.body { display: grid; gap: var(--space-2); max-width: 40em; }
-.spec + .spec:not(.spec--soft) .spec__grid { border-top: 1px solid var(--line); padding-top: var(--space-12); }
 
 /* 브랜드 목록: 칸이 늘면 알아서 두 줄, 세 줄로 */
 .brands {
@@ -94,7 +91,6 @@ h2, .spec__title h2 { font-size: 28px; line-height: 1.15; font-weight: 650; lett
 
 @media (max-width: 760px) {
   .spec { padding-block: var(--space-8); }
-  .spec + .spec:not(.spec--soft) .spec__grid { padding-top: var(--space-8); }
   .spec__title, .spec__body { grid-column: 1 / -1; }
   .hero { padding-block: var(--space-12); min-height: 70vh; }
   .brand { padding: var(--space-3); }
