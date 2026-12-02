@@ -34,8 +34,9 @@ export const brands = [
     logoDark: '/logos/native-campus-white.svg',
   },
   {
+    // 2026-12-03 오너 결정: 게임·AI 인플루언서·아동 콘텐츠를 묶는 콘텐츠 스튜디오 브랜드. 도메인·로고는 아직 없음.
     soon: true,
-    name: 'AI 캐릭터',
-    note: '말하는 가상 AI 캐릭터를 만듭니다.',
+    name: 'native worlds',
+    note: 'AI로 만드는 게임, 캐릭터, 아이들이 직접 해 보는 콘텐츠.',
   },
 ]
