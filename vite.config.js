@@ -16,10 +16,12 @@ function renderSoon(b) {
             <span class="nc-chip brand__chip">준비 중</span>
             ${
               b.logo
-                ? `<picture class="brand__logo">
+                ? `<div class="brand__head">${
+                    b.symbol ? `<img class="brand__sym" src="${esc(b.symbol)}" alt="" width="48" height="48">` : ''
+                  }<picture class="brand__logo">
               <source srcset="${esc(b.logoDark)}" media="(prefers-color-scheme: dark)">
               <img src="${esc(b.logo)}" alt="${esc(b.name)}" height="32">
-            </picture>`
+            </picture></div>`
                 : `<span class="brand__name">${esc(b.name)}</span>`
             }
             <span class="brand__note">${esc(b.note)}</span>

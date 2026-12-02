@@ -41,5 +41,6 @@ export const brands = [
     note: 'AI로 만드는 게임, 캐릭터, 아이들이 직접 해 보는 콘텐츠.',
     logo: '/logos/native-worlds.svg',
     logoDark: '/logos/native-worlds-white.svg',
+    symbol: '/logos/native-worlds-symbol-motion.svg', // 행성 + 도는 달. 워드마크 왼쪽에 붙는다
   },
 ]
