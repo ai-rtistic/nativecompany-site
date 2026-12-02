@@ -22,6 +22,7 @@ export const company = {
 
 // 브랜드 목록 — 브랜드가 늘면 객체 하나를 더한다. 칸 배치는 알아서 맞춰진다.
 // logo / logoDark: public/ 아래 경로. 밝은 바탕용과 어두운 바탕(다크 모드)용.
+// 준비 중인 사업은 soon: true, name, note만 적는다(로고·링크 없이 '준비 중' 칸). 열면 일반 칸으로 바꾼다.
 export const brands = [
   {
     name: 'native campus',
@@ -31,5 +32,10 @@ export const brands = [
     url: 'https://nativecampus.com',
     logo: '/logos/native-campus.svg',
     logoDark: '/logos/native-campus-white.svg',
+  },
+  {
+    soon: true,
+    name: 'AI 캐릭터',
+    note: '말하는 가상 AI 캐릭터를 만듭니다.',
   },
 ]

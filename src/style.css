@@ -71,6 +71,12 @@ h2, .spec__title h2 { font-size: 28px; line-height: 1.15; font-weight: 650; lett
 .brand__note { font-size: 15px; line-height: 1.55; }
 .brand__url { margin-top: var(--space-2); font-size: 15px; font-weight: 600; color: var(--native-blue); }
 
+/* 준비 중 칸: 링크가 아니므로 테두리를 점선으로, 이름은 로고 대신 글자로 */
+.brand--soon { border-style: dashed; background: transparent; }
+.brand__chip { justify-self: start; margin-bottom: var(--space-2); color: var(--ink-muted); }
+.brand__name { font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -.02em; margin-bottom: var(--space-1); }
+.brand--soon .brand__note { color: var(--ink-muted); }
+
 /* 사업자 정보 */
 #company .nc-facts li { font-size: 17px; grid-template-columns: 9em minmax(0, 1fr); padding-block: 16px; }
 #company .nc-facts li > span:last-child { font-variant-numeric: tabular-nums; }

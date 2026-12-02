@@ -8,10 +8,24 @@ const esc = (s) =>
 
 const host = (url) => new URL(url).host.replace(/^www\./, '')
 
+// 준비 중인 브랜드(soon: true)는 이름·사이트가 없으니 로고·링크 없이 글자 칸으로 그린다.
+function renderSoon(b) {
+  return `
+        <li>
+          <div class="brand brand--soon">
+            <span class="nc-chip brand__chip">준비 중</span>
+            <span class="brand__name">${esc(b.name)}</span>
+            <span class="brand__note">${esc(b.note)}</span>
+          </div>
+        </li>`
+}
+
 function renderBrands(brands) {
   return brands
-    .map(
-      (b) => `
+    .map((b) =>
+      b.soon
+        ? renderSoon(b)
+        : `
         <li>
           <a class="brand" href="${esc(b.url)}" rel="noopener">
             <picture class="brand__logo">
@@ -53,7 +67,7 @@ function renderJsonLd(site, c, brands) {
     taxID: c.bizId,
     founder: { '@type': 'Person', name: c.ceo },
     address: { '@type': 'PostalAddress', addressCountry: 'KR', streetAddress: c.address },
-    brand: brands.map((b) => ({ '@type': 'Brand', name: b.name, url: b.url })),
+    brand: brands.filter((b) => !b.soon).map((b) => ({ '@type': 'Brand', name: b.name, url: b.url })),
   }
   return JSON.stringify(data).replace(/</g, '\\u003c')
 }
