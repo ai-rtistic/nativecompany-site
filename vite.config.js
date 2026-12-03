@@ -108,31 +108,32 @@ function makeRender({ site, pages, company, brands, news }, path) {
   </div>
 </footer>`
 
-  // 홈의 브랜드 칸: tone이 paper면 종이(테마 따라감), stage면 검정 무대
+  // 홈의 브랜드 칸: 모든 브랜드가 같은 종이 칸(가족은 같은 옷). 맨 끝에 '다음 브랜드' 칸 — native 뒤에서 커서가 다음 이름을 기다린다.
   const brandTiles = () =>
     brands
       .map((b) => {
-        const stage = b.tone === 'stage'
-        const sym = stage
-          ? img('ptile__sym', b.symbolDark, '', 'width="64" height="64"')
-          : pic('ptile__sym', b.symbol, b.symbolDark, '', 'width="64" height="64"')
-        const word = stage
-          ? img('ptile__word', b.logoDark, b.name, 'height="40"')
-          : pic('ptile__word', b.logo, b.logoDark, b.name, 'height="40"')
         const ext =
           b.url && !b.soon
             ? `<a class="more" href="${esc(b.url)}" rel="noopener">${esc(host(b.url))}<span aria-hidden="true"> ↗</span></a>`
             : `<span class="soon">준비 중</span>`
         return `
-      <article class="ptile ptile--${stage ? 'stage' : 'paper'} reveal" id="tile-${b.id}">
-        <div class="ptile__head">${sym}</div>
-        ${word}
+      <article class="ptile reveal" id="tile-${b.id}">
+        <div class="ptile__head">${pic('ptile__sym', b.symbol, b.symbolDark, '', 'width="64" height="64"')}</div>
+        ${pic('ptile__word', b.logo, b.logoDark, b.name, 'height="40"')}
         <p class="ptile__what">${esc(b.what)}</p>
         <p class="ptile__line">${esc(b.line)}</p>
         <p class="ptile__links"><a class="more" href="/brands/#${b.id}">자세히 보기<span aria-hidden="true"> ›</span></a>${ext}</p>
       </article>`
       })
-      .join('')
+      .join('') +
+    `
+      <article class="ptile ptile--next reveal" aria-label="다음 브랜드">
+        <div class="ptile__head"><span class="ptile__slot" aria-hidden="true"></span></div>
+        ${pic('ptile__word', '/logos/native-next.svg', '/logos/native-next-white.svg', 'native, 다음 이름', 'height="40"')}
+        <p class="ptile__what">다음 브랜드</p>
+        <p class="ptile__line">다음 이름을 쓰고 있습니다.</p>
+        <p class="ptile__links"><a class="more" href="/careers/">함께 만들기<span aria-hidden="true"> ›</span></a></p>
+      </article>`
 
   const facts = () => {
     const base = `${esc(company.name)} (${esc(company.nameEn)})`

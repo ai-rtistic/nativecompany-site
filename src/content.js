@@ -54,10 +54,10 @@ export const company = {
 
 // 브랜드 — 브랜드가 늘면 객체 하나를 더한다. 홈·브랜드 페이지·바닥글이 함께 바뀐다.
 // soon: true면 '준비 중'(링크 없음). logo/symbol: 밝은 바탕용, *Dark: 어두운 바탕용.
+// 홈에서는 모든 브랜드가 같은 종이 칸에 서고, 맨 끝에 '다음 브랜드' 칸이 자동으로 붙는다.
 export const brands = [
   {
     id: 'campus',
-    tone: 'paper', // 홈 칸의 바탕: paper(종이) | stage(검정)
     name: 'native campus',
     nameKo: '네이티브캠퍼스',
     what: '기업 AI 교육',
@@ -72,7 +72,6 @@ export const brands = [
     // 2026-12-03 오너: 게임·AI 캐릭터·아이 콘텐츠. AI 자체가 살아 숨 쉬는 인터랙티브 콘텐츠.
     // 로고(애플식): 워드마크는 가족 규칙 그대로, 심볼은 토성(밝은 바탕 T4 · 어두운 바탕 T1).
     id: 'worlds',
-    tone: 'stage',
     soon: true,
     name: 'native worlds',
     nameKo: '네이티브월즈',
