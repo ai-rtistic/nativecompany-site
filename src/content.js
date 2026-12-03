@@ -10,7 +10,7 @@ export const site = {
 // 페이지마다 제목·설명(검색·공유 미리보기). 키는 경로.
 export const pages = {
   '/': {
-    title: 'native company 네이티브컴퍼니',
+    title: '네이티브컴퍼니 | native company',
     description:
       '모든 것을 AI로. native company(네이티브컴퍼니)는 기업 AI 교육 native campus와 인터랙티브 AI 콘텐츠 native worlds를 만듭니다.',
   },
