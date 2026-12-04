@@ -12,7 +12,7 @@ export const pages = {
   '/': {
     title: '네이티브컴퍼니 | native company',
     description:
-      '모든 것을 AI로. native company(네이티브컴퍼니)는 기업 AI 교육 native campus와 인터랙티브 AI 콘텐츠 native worlds를 만듭니다.',
+      '모든 것을 AI로. native company(네이티브컴퍼니)는 기업 AI 교육 native campus와 AI가 스스로 살아가는 세계 native worlds를 만듭니다.',
   },
   '/about/': {
     title: '회사 소개 | 네이티브컴퍼니',
@@ -20,7 +20,7 @@ export const pages = {
   },
   '/brands/': {
     title: '브랜드 | 네이티브컴퍼니',
-    description: '기업 AI 교육 native campus, 인터랙티브 AI 콘텐츠 native worlds.',
+    description: '기업 AI 교육 native campus, AI가 스스로 살아가는 세계 native worlds.',
   },
   '/careers/': {
     title: '인재 채용 | 네이티브컴퍼니',
@@ -69,14 +69,15 @@ export const brands = [
     symbolDark: '/logos/symbol-ink.svg',
   },
   {
-    // 2026-12-03 오너: 게임·AI 캐릭터·아이 콘텐츠. AI 자체가 살아 숨 쉬는 인터랙티브 콘텐츠.
+    // 2026-12-05 오너: Generative worlds. 게임·캐릭터 같은 형식에 묶지 않는다(확장성). 첫 무대는 게임.
+    // 바탕 연구: Generative Agents (Park 외, 2023) — 스스로 생각·기억·관계.
     // 로고(애플식): 워드마크는 가족 규칙 그대로, 심볼은 토성(밝은 바탕 T4 · 어두운 바탕 T1).
     id: 'worlds',
     soon: true,
     name: 'native worlds',
     nameKo: '네이티브월즈',
-    what: '게임 · AI 캐릭터 · 아이 콘텐츠',
-    line: 'AI가 살아 숨 쉬는 인터랙티브 콘텐츠를 만듭니다.',
+    what: 'Generative worlds',
+    line: 'AI가 스스로 살아가는 세계를 만듭니다.',
     logo: '/logos/native-worlds.svg',
     logoDark: '/logos/native-worlds-white.svg',
     symbol: '/logos/native-worlds-symbol-white.svg',
@@ -90,7 +91,7 @@ export const news = [
     date: '2026-12-03',
     tag: '브랜드',
     title: 'native worlds를 준비합니다',
-    body: '네이티브컴퍼니의 두 번째 브랜드입니다. AI가 살아 숨 쉬는 인터랙티브 콘텐츠를 만듭니다. 게임, AI 캐릭터, 아이들이 직접 해 보는 콘텐츠가 그 시작입니다.',
+    body: '네이티브컴퍼니의 두 번째 브랜드입니다. AI가 스스로 생각하고, 기억하고, 서로 관계를 맺으며 살아가는 세계를 만듭니다. 첫 무대는 게임입니다.',
   },
   {
     date: '2026-12-02',
