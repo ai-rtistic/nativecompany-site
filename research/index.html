@@ -16,8 +16,15 @@
     <p class="sub">우리가 만드는 것은 모두 연구에서 시작합니다.</p>
     <p class="rhero__cta"><a class="btn btn--blue" href="#papers">연구 보기</a><a class="more" href="{{MAIL:연구}}">함께하기<span aria-hidden="true"> ›</span></a></p>
   </header>
-  <div class="wrap rstrip" aria-hidden="true">
-    <div class="ra-art--0"></div><div class="ra-art--1"></div><div class="ra-art--2"></div><div class="ra-art--3"></div><div class="ra-art--4"></div>
+  <!-- 첫 그림: AI 연구의 기본 개념 다섯 개 (그림은 src/research-art.js) -->
+  <div class="wrap">
+    <div class="rmosaic" role="img" aria-label="AI 연구의 기본 개념 다섯 가지를 움직이는 그림: 에이전트, 신경망, 어텐션, 기억, 생성">
+      <figure class="rtile rtile--agents is-dark"><canvas data-art="agents"></canvas><figcaption>에이전트</figcaption></figure>
+      <figure class="rtile rtile--network"><canvas data-art="network"></canvas><figcaption>신경망</figcaption></figure>
+      <figure class="rtile rtile--attention is-dark"><canvas data-art="attention"></canvas><figcaption>어텐션</figcaption></figure>
+      <figure class="rtile rtile--memory is-dark"><canvas data-art="memory"></canvas><figcaption>기억</figcaption></figure>
+      <figure class="rtile rtile--generate"><canvas data-art="generate"></canvas><figcaption>생성</figcaption></figure>
+    </div>
   </div>
 
   <!-- 3. 논문 — src/content.js의 research -->
@@ -41,5 +48,6 @@
 
 {{FOOTER}}
 <script src="/favicon-blink.js" defer></script>
+<script type="module" src="/src/research-art.js"></script>
 </body>
 </html>
