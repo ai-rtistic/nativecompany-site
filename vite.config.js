@@ -28,7 +28,7 @@ const pic = (cls, light, dark, alt, attrs) =>
   `<picture class="${cls}"><img src="${esc(light)}" alt="${esc(alt)}" ${attrs}></picture>`
 const img = (cls, src, alt, attrs) => `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`
 
-function makeRender({ site, pages, company, brands, news, research = [], researchAreas = [] }, path) {
+function makeRender({ site, pages, company, brands, news, research = [] }, path) {
   const mail = (subject) => `mailto:${company.email}${subject ? `?subject=${encodeURIComponent(`[${subject}] `)}` : ''}`
   const page = pages[path] || pages['/']
 
@@ -175,18 +175,6 @@ function makeRender({ site, pages, company, brands, news, research = [], researc
       .join('')}</ol>`
   }
 
-  // 연구 분야: 모양(arg)만 다르고 데이터는 하나. 맨 끝에 '다음 분야' 자리가 붙는다.
-  const areas = (look = 'rows') => {
-    const A = researchAreas
-    if (look === 'cards')
-      return `<div class="ra-cards">${A.map((a, i) => `<article class="ra-card reveal" style="--d:${i * 0.06}s"><div class="ra-card__art ra-art--${i % 5}" aria-hidden="true"></div><p class="ra-card__k">${esc(a.name)}</p><p class="ra-card__q">${esc(a.q)}</p><p class="ra-card__from">${esc(a.from)}</p></article>`).join('')}<article class="ra-card ra-card--next reveal" aria-label="다음 분야"><div class="ra-card__art ra-art--next" aria-hidden="true"><span class="nc-cursor"></span></div><p class="ra-card__k">다음</p></article></div>`
-    if (look === 'words')
-      return `<p class="rw">${A.map((a) => `<span class="rw__w">${esc(a.name)}<small>${esc(a.q)}</small></span>`).join('<span class="rw__dot">.</span> ')}<span class="rw__dot">.</span> <span class="nc-cursor rw__cur" aria-label="다음 분야"></span></p>`
-    if (look === 'tabs')
-      return `<ul class="rt" aria-label="분야"><li><a class="is-on" href="#index">전체</a></li>${A.map((a) => `<li><a href="#index">${esc(a.name)}</a></li>`).join('')}<li class="rt__next" aria-label="다음 분야"><span class="nc-cursor"></span></li></ul>`
-    return `<ol class="rq">${A.map((a, i) => `<li class="rq__item reveal"><span class="rq__n">${String(i + 1).padStart(2, '0')}</span><span class="rq__k">${esc(a.name)}</span><p class="rq__t">${esc(a.q)}</p><p class="rq__p">${esc(a.from)}에서 나오는 질문입니다.</p></li>`).join('')}<li class="rq__item rq__item--next reveal"><span class="rq__n"><span class="nc-cursor"></span></span><span class="rq__k">다음 분야</span><p class="rq__t">만드는 것이 늘면, 질문도 늘어납니다.</p></li></ol>`
-  }
-
   // 스크롤하면 단어가 차례로 켜지는 문장
   // ' / ' = 줄바꿈, '~' = 붙여 두는 띄어쓰기(그 사이에서는 줄이 안 바뀐다)
   const words = (text) =>
@@ -226,7 +214,6 @@ function makeRender({ site, pages, company, brands, news, research = [], researc
     FACTS: facts,
     NEWS: (n) => newsList(n ? Number(n) : 0),
     RESEARCH: researchList,
-    AREAS: (look) => areas(look || 'rows'),
     WORDS: words,
     MAIL: (s) => mail(s),
     EMAIL: () => esc(company.email),

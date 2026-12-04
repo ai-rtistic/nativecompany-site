@@ -12,31 +12,19 @@
   <!-- 1. 이름과 한 문장 -->
   <header class="phero phero--paper rhero">
     <p class="rhero__mark"><img src="/logos/native-research.svg" alt="native research" width="260" height="40"></p>
-    <h1>만들고, 묻고, 씁니다.</h1>
-    <p class="sub">만든 것에서 배운 것을, 논문으로 나눕니다.</p>
+    <h1>모든 것을 AI로.<br>그 방법을 연구합니다.</h1>
+    <p class="sub">우리가 만드는 것은 모두 연구에서 시작합니다.</p>
     <p class="rhero__cta"><a class="btn btn--blue" href="#papers">연구 보기</a><a class="more" href="{{MAIL:연구}}">함께하기<span aria-hidden="true"> ›</span></a></p>
   </header>
   <div class="wrap rstrip" aria-hidden="true">
     <div class="ra-art--0"></div><div class="ra-art--1"></div><div class="ra-art--2"></div><div class="ra-art--3"></div><div class="ra-art--4"></div>
   </div>
 
-  <!-- 2. 분야 — src/content.js의 researchAreas. 끝에 '다음' 칸이 자동으로 붙는다 -->
-  <section class="sec" aria-labelledby="areas-t">
-    <div class="wrap">
-      <div class="sec__head reveal">
-        <p class="eyebrow">분야</p>
-        <h2 class="display" id="areas-t">한 분야씩, 깊게.</h2>
-      </div>
-      {{AREAS:cards}}
-    </div>
-  </section>
-
   <!-- 3. 논문 — src/content.js의 research -->
   <section class="sec sec--soft" id="papers" aria-labelledby="papers-t">
     <div class="wrap">
       <div class="sec__head reveal">
-        <p class="eyebrow">논문</p>
-        <h2 class="display" id="papers-t">모든 연구.</h2>
+        <h2 class="display" id="papers-t">논문.</h2>
       </div>
       {{RESEARCH}}
     </div>
@@ -61,7 +49,7 @@
   <!-- 5. 함께 -->
   <section class="stage sec" aria-labelledby="join-t">
     <div class="wrap rjoin reveal">
-      <h2 class="display" id="join-t">같이 쓸 사람.</h2>
+      <h2 class="display" id="join-t">함께 연구할 분을 찾습니다.</h2>
       <p class="rjoin__go"><a class="btn btn--stage" href="{{MAIL:연구}}">메일 보내기</a><a class="more" href="/careers/" style="color:var(--on-stage)">인재 채용<span aria-hidden="true"> ›</span></a></p>
     </div>
   </section>

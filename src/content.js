@@ -24,7 +24,7 @@ export const pages = {
   },
   '/research/': {
     title: '연구 | 네이티브컴퍼니',
-    description: 'native research. 만들고, 묻고, 씁니다. 네이티브컴퍼니의 연구.',
+    description: 'native research. 모든 것을 AI로, 그 방법을 연구합니다.',
   },
   '/careers/': {
     title: '인재 채용 | 네이티브컴퍼니',
@@ -93,14 +93,6 @@ export const brands = [
 // { date: 'YYYY-MM-DD', kind: '논문' | '프리프린트' | '글', title, authors: '이름, 이름', venue: '학회·저널(없으면 빈칸)', url }
 // 비어 있으면 연구 페이지에 '첫 논문을 준비하고 있습니다'가 나온다.
 export const research = []
-
-// 연구 분야 — 늘어나면 객체 하나를 더한다(순서대로 보인다). 맨 끝에는 '다음 분야' 자리가 자동으로 붙는다.
-// from: 이 질문이 어디서 나오는지(브랜드 이름이나 회사)
-export const researchAreas = [
-  { id: 'agents', name: '에이전트', q: '스스로 생각하는 AI.', from: 'native worlds' },
-  { id: 'learning', name: '배움', q: 'AI와 함께 배우는 사람.', from: 'native campus' },
-  { id: 'work', name: '일', q: 'AI로 일하는 회사.', from: 'native company' },
-]
 
 // 소식 — 최신이 위. 사실만.
 export const news = [
