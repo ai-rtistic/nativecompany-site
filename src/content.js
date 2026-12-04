@@ -24,7 +24,7 @@ export const pages = {
   },
   '/research/': {
     title: '연구 | 네이티브컴퍼니',
-    description: 'native research. AI가 스스로 생각하고, 기억하고, 관계를 맺는 세계를 연구합니다.',
+    description: 'native research. 네이티브컴퍼니가 만드는 모든 것에서 나온 질문을 연구합니다. 에이전트, 배움, 일.',
   },
   '/careers/': {
     title: '인재 채용 | 네이티브컴퍼니',
