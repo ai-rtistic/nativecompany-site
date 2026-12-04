@@ -15,27 +15,27 @@ export const pages = {
       '모든 것을 AI로. native company(네이티브컴퍼니)는 기업 AI 교육 native campus와 인터랙티브 AI 콘텐츠 native worlds를 만듭니다.',
   },
   '/about/': {
-    title: '회사 소개 — native company',
+    title: '회사 소개 | 네이티브컴퍼니',
     description: '모든 것을 AI로. native company의 이름에 담은 뜻, 믿는 것, 회사 정보.',
   },
   '/brands/': {
-    title: '브랜드 — native company',
+    title: '브랜드 | 네이티브컴퍼니',
     description: '기업 AI 교육 native campus, 인터랙티브 AI 콘텐츠 native worlds.',
   },
   '/careers/': {
-    title: '인재 채용 — native company',
+    title: '인재 채용 | 네이티브컴퍼니',
     description: 'native company가 AI Native를 찾습니다. 상시 지원.',
   },
   '/newsroom/': {
-    title: '소식 — native company',
+    title: '소식 | 네이티브컴퍼니',
     description: 'native company의 소식과 로고·이름 표기 자료.',
   },
   '/contact/': {
-    title: '문의 — native company',
+    title: '문의 | 네이티브컴퍼니',
     description: '교육, 제휴, 취재, 채용. 용건에 맞게 메일을 보내 주세요.',
   },
   '/404': {
-    title: '페이지를 찾을 수 없습니다 — native company',
+    title: '페이지를 찾을 수 없습니다 | 네이티브컴퍼니',
     description: '찾으시는 페이지가 없습니다.',
   },
 }
