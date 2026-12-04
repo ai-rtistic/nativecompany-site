@@ -24,7 +24,7 @@ const NAV = [
 
 // 밝은 바탕용·어두운 바탕용 이미지를 테마에 따라 바꿔 보여 준다.
 const pic = (cls, light, dark, alt, attrs) =>
-  `<picture class="${cls}">${dark ? `<source srcset="${esc(dark)}" media="(prefers-color-scheme: dark)">` : ''}<img src="${esc(light)}" alt="${esc(alt)}" ${attrs}></picture>`
+  `<picture class="${cls}"><img src="${esc(light)}" alt="${esc(alt)}" ${attrs}></picture>`
 const img = (cls, src, alt, attrs) => `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`
 
 function makeRender({ site, pages, company, brands, news }, path) {
@@ -36,7 +36,7 @@ function makeRender({ site, pages, company, brands, news }, path) {
     return `<title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${esc(url)}">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">

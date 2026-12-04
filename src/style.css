@@ -430,13 +430,3 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
 .lost h1 { font-size: clamp(44px, 8vw, 96px); font-weight: 650; letter-spacing: -.045em; line-height: 1.04; animation: rise 1.1s var(--ease) both; }
 .lost p { color: var(--on-stage-muted); font-size: 19px; animation: rise 1.1s var(--ease) .2s both; }
 .lost .btn { animation: rise 1.1s var(--ease) .35s both; }
-
-/* ── 어두운 화면 ───────────────────────────────── */
-@media (prefers-color-scheme: dark) {
-  /* 어두운 바탕에서 파랑은 24px 미만 글자에 쓰지 않는다(가이드) */
-  .ptile .more, .duo__tile--soft p, .ask__go, .role .more, .kit figcaption a, .mailbig a.addr:hover { color: var(--ink); }
-  .ptile .more:hover, .role .more:hover, .kit figcaption a:hover { text-decoration: underline; }
-  .spec a, .facts a, .news a { color: var(--ink); }
-  .s img, .ptile__sym img { border-radius: 22%; outline: 1px solid var(--line); outline-offset: -1px; }
-  .statement, .wtile { box-shadow: inset 0 0 0 1px var(--line); }
-}
