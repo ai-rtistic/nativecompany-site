@@ -11,32 +11,32 @@
 <main id="main">
   <!-- 1. 이름과 한 문장 -->
   <header class="phero phero--paper rhero">
-    <p class="rhero__mark"><img src="/logos/native-research.svg" alt="native research" width="300" height="46"></p>
-    <h1>만들면서 묻고,<br>논문으로 답합니다.</h1>
-    <p class="sub">네이티브컴퍼니가 만드는 모든 것에서 질문이 나옵니다.</p>
+    <p class="rhero__mark"><img src="/logos/native-research.svg" alt="native research" width="260" height="40"></p>
+    <h1>만들고, 묻고, 씁니다.</h1>
+    <p class="sub">만든 것에서 배운 것을, 논문으로 나눕니다.</p>
+    <p class="rhero__cta"><a class="btn btn--blue" href="#papers">연구 보기</a><a class="more" href="{{MAIL:연구}}">함께하기<span aria-hidden="true"> ›</span></a></p>
   </header>
+  <div class="wrap rstrip" aria-hidden="true">
+    <div class="ra-art--0"></div><div class="ra-art--1"></div><div class="ra-art--2"></div><div class="ra-art--3"></div><div class="ra-art--4"></div>
+  </div>
 
-  <!-- 2. 묻는 것 -->
-  <section class="sec" aria-labelledby="q-t">
+  <!-- 2. 분야 — src/content.js의 researchAreas. 끝에 '다음' 칸이 자동으로 붙는다 -->
+  <section class="sec" aria-labelledby="areas-t">
     <div class="wrap">
       <div class="sec__head reveal">
-        <p class="eyebrow">연구 분야</p>
-        <h2 class="display" id="q-t">질문은 만드는 것에서.</h2>
+        <p class="eyebrow">분야</p>
+        <h2 class="display" id="areas-t">한 분야씩, 깊게.</h2>
       </div>
-      <ol class="rq">
-        <li class="rq__item reveal"><span class="rq__n">01</span><span class="rq__k">에이전트</span><p class="rq__t">AI는 어떻게 스스로 계획하고, 기억하고, 관계를 맺을까.</p><p class="rq__p">native worlds를 만들며 나오는 질문입니다.</p></li>
-        <li class="rq__item reveal"><span class="rq__n">02</span><span class="rq__k">배움</span><p class="rq__t">사람은 AI와 함께 어떻게 배울까.</p><p class="rq__p">native campus 교실에서 나오는 질문입니다.</p></li>
-        <li class="rq__item reveal"><span class="rq__n">03</span><span class="rq__k">일</span><p class="rq__t">회사는 AI로 어떻게 일하게 될까.</p><p class="rq__p">모든 일을 AI로 하는 네이티브컴퍼니 안에서 나오는 질문입니다.</p></li>
-      </ol>
+      {{AREAS:cards}}
     </div>
   </section>
 
-  <!-- 3. 논문 -->
+  <!-- 3. 논문 — src/content.js의 research -->
   <section class="sec sec--soft" id="papers" aria-labelledby="papers-t">
     <div class="wrap">
       <div class="sec__head reveal">
         <p class="eyebrow">논문</p>
-        <h2 class="display" id="papers-t">연구 목록.</h2>
+        <h2 class="display" id="papers-t">모든 연구.</h2>
       </div>
       {{RESEARCH}}
     </div>
@@ -46,14 +46,13 @@
   <section class="sec" aria-labelledby="root-t">
     <div class="wrap">
       <div class="spec">
-        <div class="spec__t reveal"><h2 id="root-t">출발점.</h2><p>첫 연구는 이 논문에서 시작했습니다.</p></div>
+        <div class="spec__t reveal"><h2 id="root-t">출발점.</h2><p>이 논문에서 시작했습니다.</p></div>
         <div class="spec__b reveal">
           <a class="cite" href="https://arxiv.org/abs/2304.03442" rel="noopener">
             <span class="cite__t">Generative Agents: Interactive Simulacra of Human Behavior</span>
             <span class="cite__by">Joon Sung Park 외 · UIST 2023</span>
             <span class="cite__go">arXiv에서 읽기<span aria-hidden="true"> ↗</span></span>
           </a>
-          <p class="lede" style="font-size:17px">작은 마을에 사는 AI 캐릭터들이 스스로 하루를 계획하고, 겪은 일을 기억하고, 서로 관계를 맺는 모습을 보여 준 연구입니다. 에이전트 연구는 이 질문을 이어 갑니다.</p>
         </div>
       </div>
     </div>
@@ -62,8 +61,7 @@
   <!-- 5. 함께 -->
   <section class="stage sec" aria-labelledby="join-t">
     <div class="wrap rjoin reveal">
-      <h2 class="display" id="join-t">함께 연구할 사람을 찾습니다.</h2>
-      <p class="lede" style="color:var(--on-stage-muted)">공동 연구, 데이터, 실험 제안. 무엇이든 메일로 말씀해 주세요.</p>
+      <h2 class="display" id="join-t">같이 쓸 사람.</h2>
       <p class="rjoin__go"><a class="btn btn--stage" href="{{MAIL:연구}}">메일 보내기</a><a class="more" href="/careers/" style="color:var(--on-stage)">인재 채용<span aria-hidden="true"> ›</span></a></p>
     </div>
   </section>
