@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{HEAD}}
+</head>
+<body>
+{{NAV}}
+
+<main id="main">
+  <!-- 1. 이름과 한 문장 -->
+  <header class="phero phero--paper rhero">
+    <p class="rhero__mark"><img src="/logos/native-research.svg" alt="native research" width="300" height="46"></p>
+    <h1>AI가 스스로 살아가는 세계를 연구합니다.</h1>
+    <p class="sub">만들면서 묻고, 물은 것을 논문으로 씁니다.</p>
+  </header>
+
+  <!-- 2. 묻는 것 -->
+  <section class="sec" aria-labelledby="q-t">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow">묻는 것</p>
+        <h2 class="display" id="q-t">세 가지 질문.</h2>
+      </div>
+      <ol class="rq">
+        <li class="rq__item reveal"><span class="rq__n">01</span><span class="rq__k">계획</span><p class="rq__t">AI 캐릭터는 어떻게 스스로 계획하고 움직일까.</p><p class="rq__p">목표를 세우고, 하루를 짜고, 상황이 바뀌면 다시 짭니다.</p></li>
+        <li class="rq__item reveal"><span class="rq__n">02</span><span class="rq__k">기억</span><p class="rq__t">겪은 일을 어떻게 기억하고 다시 꺼낼까.</p><p class="rq__p">무엇을 남기고 무엇을 잊을지. 오래 사는 캐릭터의 기억.</p></li>
+        <li class="rq__item reveal"><span class="rq__n">03</span><span class="rq__k">관계</span><p class="rq__t">여러 캐릭터가 모이면 무엇이 생길까.</p><p class="rq__p">만남, 관계, 소문. 아무도 쓰지 않은 이야기.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. 논문 -->
+  <section class="sec sec--soft" id="papers" aria-labelledby="papers-t">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow">논문</p>
+        <h2 class="display" id="papers-t">연구 목록.</h2>
+      </div>
+      {{RESEARCH}}
+    </div>
+  </section>
+
+  <!-- 4. 출발점 -->
+  <section class="sec" aria-labelledby="root-t">
+    <div class="wrap">
+      <div class="spec">
+        <div class="spec__t reveal"><h2 id="root-t">출발점.</h2><p>이 연구를 읽고 시작했습니다.</p></div>
+        <div class="spec__b reveal">
+          <a class="cite" href="https://arxiv.org/abs/2304.03442" rel="noopener">
+            <span class="cite__t">Generative Agents: Interactive Simulacra of Human Behavior</span>
+            <span class="cite__by">Joon Sung Park 외 · UIST 2023</span>
+            <span class="cite__go">arXiv에서 읽기<span aria-hidden="true"> ↗</span></span>
+          </a>
+          <p class="lede" style="font-size:17px">작은 마을에 사는 AI 캐릭터들이 스스로 하루를 계획하고, 겪은 일을 기억하고, 서로 관계를 맺는 모습을 보여 준 연구입니다. native research는 이 질문을 이어 갑니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 함께 -->
+  <section class="stage sec" aria-labelledby="join-t">
+    <div class="wrap rjoin reveal">
+      <h2 class="display" id="join-t">함께 연구할 사람을 찾습니다.</h2>
+      <p class="lede" style="color:var(--on-stage-muted)">공동 연구, 데이터, 실험 제안. 무엇이든 메일로 말씀해 주세요.</p>
+      <p class="rjoin__go"><a class="btn btn--stage" href="{{MAIL:연구}}">메일 보내기</a><a class="more" href="/careers/" style="color:var(--on-stage)">인재 채용<span aria-hidden="true"> ›</span></a></p>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+<script src="/favicon-blink.js" defer></script>
+</body>
+</html>

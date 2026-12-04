@@ -22,6 +22,10 @@ export const pages = {
     title: '브랜드 | 네이티브컴퍼니',
     description: '기업 AI 교육 native campus, AI가 스스로 살아가는 세계 native worlds.',
   },
+  '/research/': {
+    title: '연구 | 네이티브컴퍼니',
+    description: 'native research. AI가 스스로 생각하고, 기억하고, 관계를 맺는 세계를 연구합니다.',
+  },
   '/careers/': {
     title: '인재 채용 | 네이티브컴퍼니',
     description: 'native company가 AI Native를 찾습니다. 상시 지원.',
@@ -84,6 +88,11 @@ export const brands = [
     symbolDark: '/logos/native-worlds-symbol.svg',
   },
 ]
+
+// 연구(native research) — 최신이 위. 사실만: 실제로 나온 논문·프리프린트만 적는다.
+// { date: 'YYYY-MM-DD', kind: '논문' | '프리프린트' | '글', title, authors: '이름, 이름', venue: '학회·저널(없으면 빈칸)', url }
+// 비어 있으면 연구 페이지에 '첫 논문을 준비하고 있습니다'가 나온다.
+export const research = []
 
 // 소식 — 최신이 위. 사실만.
 export const news = [

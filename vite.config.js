@@ -7,7 +7,7 @@ import { resolve } from 'node:path'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const contentFile = resolve(root, 'src/content.js')
-const PAGES = ['index.html', 'about/index.html', 'brands/index.html', 'careers/index.html', 'newsroom/index.html', 'contact/index.html', '404.html']
+const PAGES = ['index.html', 'about/index.html', 'brands/index.html', 'research/index.html', 'careers/index.html', 'newsroom/index.html', 'contact/index.html', '404.html']
 
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
@@ -17,6 +17,7 @@ const dot = (d) => d.replaceAll('-', '. ')
 const NAV = [
   ['/about/', '회사'],
   ['/brands/', '브랜드'],
+  ['/research/', '연구'],
   ['/careers/', '인재 채용'],
   ['/newsroom/', '소식'],
   ['/contact/', '문의'],
@@ -27,7 +28,7 @@ const pic = (cls, light, dark, alt, attrs) =>
   `<picture class="${cls}"><img src="${esc(light)}" alt="${esc(alt)}" ${attrs}></picture>`
 const img = (cls, src, alt, attrs) => `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`
 
-function makeRender({ site, pages, company, brands, news }, path) {
+function makeRender({ site, pages, company, brands, news, research = [] }, path) {
   const mail = (subject) => `mailto:${company.email}${subject ? `?subject=${encodeURIComponent(`[${subject}] `)}` : ''}`
   const page = pages[path] || pages['/']
 
@@ -93,7 +94,7 @@ function makeRender({ site, pages, company, brands, news }, path) {
       <p class="gfoot__motto">모든 것을 AI로.</p>
     </div>
     <div class="gfoot__cols">
-      <div><h2>회사</h2><ul><li><a href="/about/">회사 소개</a></li><li><a href="/careers/">인재 채용</a></li><li><a href="/newsroom/">소식</a></li><li><a href="/newsroom/#kit">로고 자료</a></li></ul></div>
+      <div><h2>회사</h2><ul><li><a href="/about/">회사 소개</a></li><li><a href="/research/">연구</a></li><li><a href="/careers/">인재 채용</a></li><li><a href="/newsroom/">소식</a></li><li><a href="/newsroom/#kit">로고 자료</a></li></ul></div>
       <div><h2>브랜드</h2><ul>${brands
         .map((b) =>
           b.soon || !b.url
@@ -161,6 +162,19 @@ function makeRender({ site, pages, company, brands, news }, path) {
       .join('')}
     </ol>`
 
+  // 연구 목록(OpenAI Research 식 색인): 날짜 · 제목 · 구분
+  const researchList = () => {
+    const head = `<li class="pubs__head" aria-hidden="true"><span>날짜</span><span>제목</span><span>구분</span></li>`
+    if (!research.length)
+      return `<ol class="pubs">${head}<li class="pubs__row pubs__row--empty"><span class="pubs__date">—</span><span class="pubs__title">첫 논문을 준비하고 있습니다.<small>지금 만들고 있는 세계에서 나온 것을 씁니다.</small></span><span class="pubs__kind">준비 중</span></li></ol>`
+    return `<ol class="pubs">${head}${research
+      .map((r) => {
+        const by = [r.authors, r.venue].filter(Boolean).map(esc).join(' · ')
+        return `<li class="pubs__row reveal"><time class="pubs__date" datetime="${r.date}">${dot(r.date)}</time><a class="pubs__title" href="${esc(r.url)}" rel="noopener">${esc(r.title)}${by ? `<small>${by}</small>` : ''}</a><span class="pubs__kind">${esc(r.kind)}</span></li>`
+      })
+      .join('')}</ol>`
+  }
+
   // 스크롤하면 단어가 차례로 켜지는 문장
   // ' / ' = 줄바꿈, '~' = 붙여 두는 띄어쓰기(그 사이에서는 줄이 안 바뀐다)
   const words = (text) =>
@@ -199,6 +213,7 @@ function makeRender({ site, pages, company, brands, news }, path) {
     BRAND_TILES: brandTiles,
     FACTS: facts,
     NEWS: (n) => newsList(n ? Number(n) : 0),
+    RESEARCH: researchList,
     WORDS: words,
     MAIL: (s) => mail(s),
     EMAIL: () => esc(company.email),
