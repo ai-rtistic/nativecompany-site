@@ -162,11 +162,17 @@ function makeRender({ site, pages, company, brands, news }, path) {
     </ol>`
 
   // 스크롤하면 단어가 차례로 켜지는 문장
+  // ' / ' = 줄바꿈, '~' = 붙여 두는 띄어쓰기(그 사이에서는 줄이 안 바뀐다)
   const words = (text) =>
     text
-      .split(' ')
-      .map((w) => `<span>${esc(w)}</span>`)
-      .join(' ')
+      .split(' / ')
+      .map((line) =>
+        line
+          .split(' ')
+          .map((g) => `<span class="ph">${g.split('~').map((w) => `<span class="w">${esc(w)}</span>`).join(' ')}</span>`)
+          .join(' ')
+      )
+      .join('<br>')
 
   const jsonld = () => {
     const data = {

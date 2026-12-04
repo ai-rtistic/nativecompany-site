@@ -170,8 +170,9 @@ a { color: var(--native-blue); text-underline-offset: 3px; text-decoration-thick
   font-size: clamp(30px, 5vw, 64px); font-weight: 650; letter-spacing: -.035em; line-height: 1.2;
   max-width: 17em; text-wrap: balance;
 }
+.lightup .ph { white-space: nowrap; }
 @supports (animation-timeline: view()) {
-  .lightup p span { color: #3d3e43; animation: lit linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
+  .lightup p .w { color: #3d3e43; animation: lit linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
   @keyframes lit { to { color: var(--on-stage); } }
 }
 
