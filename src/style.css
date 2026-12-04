@@ -447,11 +447,6 @@ a.pubs__title:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pubs__title small { font-size: 15px; font-weight: 400; color: var(--ink-muted); letter-spacing: 0; }
 .pubs__kind { font-size: 14px; color: var(--ink-muted); text-align: right; }
 .pubs__row--empty .pubs__title { font-weight: 500; }
-.cite { display: grid; gap: 10px; padding: clamp(24px, 3vw, 36px); border-radius: var(--r-tile); background: var(--surface-soft); color: var(--ink); text-decoration: none; transition: background .3s var(--ease); }
-.cite:hover { background: var(--line); }
-.cite__t { font-size: clamp(20px, 2vw, 26px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; }
-.cite__by { font-size: 15px; color: var(--ink-muted); }
-.cite__go { font-size: 15px; font-weight: 500; color: var(--native-blue); margin-top: 8px; }
 .rjoin { display: grid; gap: 20px; justify-items: center; text-align: center; }
 .rjoin__go { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
 @media (max-width: 860px) {
