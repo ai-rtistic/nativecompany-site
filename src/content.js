@@ -24,7 +24,7 @@ export const pages = {
   },
   '/research/': {
     title: '리서치 | 네이티브컴퍼니',
-    description: 'native research. 모든 것을 AI로, 그 방법을 연구합니다.',
+    description: 'native research. 모든 것을 AI로, 그 본질을 연구합니다.',
   },
   '/careers/': {
     title: '인재 채용 | 네이티브컴퍼니',
