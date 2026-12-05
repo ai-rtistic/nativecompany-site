@@ -49,7 +49,7 @@ function render() {
   const W = Math.round(r.width * S), H = Math.round(r.height * S)
   if (!W || !H) return
   cv.width = W; cv.height = H
-  const sc = Math.max(W / src.w, H / src.h), ox = (W - src.w * sc) / 2, oy = (H - src.h * sc) / 2
+  const sc = Math.max(W / src.w, H / src.h), ox = (W - src.w * sc) / 2, oy = H - src.h * sc // 아래 기준: 지구의 둥근 가장자리가 늘 보이게
   const L = (x, y) => {
     const sx = Math.min(src.w - 1, Math.max(0, Math.floor((x - ox) / sc))), sy = Math.min(src.h - 1, Math.max(0, Math.floor((y - oy) / sc)))
     return smooth(0.22, 0.86, src.data[(sy * src.w + sx) * 4] / 255) // 바다는 비우고 구름만
