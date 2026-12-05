@@ -12,15 +12,15 @@ export const pages = {
   '/': {
     title: '네이티브컴퍼니 | native company',
     description:
-      '모든 것을 AI로. native company(네이티브컴퍼니)는 기업 AI 교육 native campus와 AI가 스스로 살아가는 세계 native worlds를 만듭니다.',
+      '모든 것을 AI로. 네이티브컴퍼니(native company)는 기업 AI 교육 네이티브캠퍼스와 AI가 스스로 살아가는 세계 네이티브월즈를 만듭니다.',
   },
   '/about/': {
     title: '회사 소개 | 네이티브컴퍼니',
-    description: '모든 것을 AI로. native company의 이름에 담은 뜻, 믿는 것, 회사 정보.',
+    description: '모든 것을 AI로. 네이티브컴퍼니의 이름에 담은 뜻, 믿는 것, 회사 정보.',
   },
   '/brands/': {
     title: '브랜드 | 네이티브컴퍼니',
-    description: '기업 AI 교육 native campus, AI가 스스로 살아가는 세계 native worlds.',
+    description: '기업 AI 교육 네이티브캠퍼스, AI가 스스로 살아가는 세계 네이티브월즈.',
   },
   '/research/': {
     title: '리서치 | 네이티브컴퍼니',
@@ -28,11 +28,11 @@ export const pages = {
   },
   '/careers/': {
     title: '인재 채용 | 네이티브컴퍼니',
-    description: 'native company가 AI Native를 찾습니다. 상시 지원.',
+    description: '네이티브컴퍼니가 AI Native를 찾습니다. 상시 지원.',
   },
   '/newsroom/': {
     title: '소식 | 네이티브컴퍼니',
-    description: 'native company의 소식과 로고·이름 표기 자료.',
+    description: '네이티브컴퍼니의 소식과 로고·이름 표기 자료.',
   },
   '/contact/': {
     title: '문의 | 네이티브컴퍼니',
@@ -99,8 +99,8 @@ export const news = [
   {
     date: '2026-12-03',
     tag: '브랜드',
-    title: 'native worlds를 준비합니다',
-    body: '네이티브컴퍼니의 두 번째 브랜드입니다. AI가 스스로 생각하고, 기억하고, 서로 관계를 맺으며 살아가는 세계를 만듭니다. 첫 무대는 게임입니다.',
+    title: '네이티브월즈를 준비합니다',
+    body: '네이티브컴퍼니의 두 번째 브랜드입니다. AI가 스스로 생각하고 기억하고 서로 관계를 맺으며 살아가는 세계를 만듭니다. 첫 무대는 게임입니다.',
   },
   {
     date: '2026-12-02',
