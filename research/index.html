@@ -16,10 +16,10 @@
     <p class="sub">우리가 만드는 것은 모두 연구에서 시작합니다.</p>
     <p class="rhero__cta"><a class="btn btn--blue" href="#papers">연구 보기</a><a class="more" href="{{MAIL:연구}}">함께하기<span aria-hidden="true"> ›</span></a></p>
   </header>
-  <!-- 첫 그림: AI 모델 구조 14가지 모자이크 (Codex 이미지 생성, 프롬프트는 scripts/research-mosaic-prompt.md) -->
+  <!-- 첫 그림: 파랑·흰색 2색 픽셀 모자이크 14칸 (그림은 src/research-art.js) -->
   <div class="wrap">
-    <div class="rmosaic" aria-hidden="true">
-      <img class="m-t1" src="/research/t1.webp" alt=""><img class="m-t2" src="/research/t2.webp" alt=""><img class="m-s1" src="/research/s1.webp" alt=""><img class="m-s2" src="/research/s2.webp" alt=""><img class="m-t4" src="/research/t4.webp" alt=""><img class="m-t3" src="/research/t3.webp" alt=""><img class="m-t5" src="/research/t5.webp" alt=""><img class="m-s3" src="/research/s3.webp" alt=""><img class="m-s4" src="/research/s4.webp" alt=""><img class="m-s6" src="/research/s6.webp" alt=""><img class="m-t6" src="/research/t6.webp" alt=""><img class="m-t7" src="/research/t7.webp" alt=""><img class="m-t8" src="/research/t8.webp" alt=""><img class="m-s5" src="/research/s5.webp" alt="">
+    <div class="rmosaic" role="img" aria-label="파랑과 흰색 픽셀로 그린 AI 연구의 장면들: 서로 이어지는 사람들, 노이즈가 가라앉는 확산, native 글자 등">
+      <canvas class="m-t1" data-art="people"></canvas><canvas class="m-t2" data-art="dither"></canvas><canvas class="m-s1" data-art="ring"></canvas><canvas class="m-s2" data-art="graph"></canvas><canvas class="m-t4" data-art="type"></canvas><canvas class="m-t3" data-art="conv"></canvas><canvas class="m-t5" data-art="diffusion"></canvas><canvas class="m-s3" data-art="bands"></canvas><canvas class="m-s4" data-art="glyph"></canvas><canvas class="m-s6" data-art="dither"></canvas><canvas class="m-t6" data-art="fan"></canvas><canvas class="m-t7" data-art="clusters"></canvas><canvas class="m-t8" data-art="hourglass"></canvas><canvas class="m-s5" data-art="pulse"></canvas>
     </div>
   </div>
 
@@ -44,5 +44,6 @@
 
 {{FOOTER}}
 <script src="/favicon-blink.js" defer></script>
+<script type="module" src="/src/research-art.js"></script>
 </body>
 </html>
