@@ -366,6 +366,7 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
 .role__brand .w img { height: 22px; width: auto; }
 .role h3 { font-size: clamp(26px, 2.6vw, 32px); font-weight: 650; letter-spacing: -.03em; line-height: 1.15; }
 .role p { color: var(--ink-muted); }
+.role p + p { margin-top: 8px; }
 .role .more { margin-top: auto; padding-top: 16px; }
 .status { display: flex; gap: 16px; align-items: flex-start; border-radius: var(--radius-md); padding: 24px 28px; background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--line); margin-top: var(--layout-gutter); }
 .status::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 8px; border-radius: 50%; background: var(--ink-muted); }
