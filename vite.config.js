@@ -17,7 +17,7 @@ const dot = (d) => d.replaceAll('-', '. ')
 const NAV = [
   ['/about/', '회사'],
   ['/brands/', '브랜드'],
-  ['/research/', '연구'],
+  ['/research/', '리서치'],
   ['/careers/', '인재 채용'],
   ['/newsroom/', '소식'],
   ['/contact/', '문의'],
@@ -94,7 +94,7 @@ function makeRender({ site, pages, company, brands, news, research = [] }, path)
       <p class="gfoot__motto">모든 것을 AI로.</p>
     </div>
     <div class="gfoot__cols">
-      <div><h2>회사</h2><ul><li><a href="/about/">회사 소개</a></li><li><a href="/research/">연구</a></li><li><a href="/careers/">인재 채용</a></li><li><a href="/newsroom/">소식</a></li><li><a href="/newsroom/#kit">로고 자료</a></li></ul></div>
+      <div><h2>회사</h2><ul><li><a href="/about/">회사 소개</a></li><li><a href="/research/">리서치</a></li><li><a href="/careers/">인재 채용</a></li><li><a href="/newsroom/">소식</a></li><li><a href="/newsroom/#kit">로고 자료</a></li></ul></div>
       <div><h2>브랜드</h2><ul>${brands
         .map((b) =>
           b.soon || !b.url

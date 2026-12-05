@@ -23,7 +23,7 @@ export const pages = {
     description: '기업 AI 교육 native campus, AI가 스스로 살아가는 세계 native worlds.',
   },
   '/research/': {
-    title: '연구 | 네이티브컴퍼니',
+    title: '리서치 | 네이티브컴퍼니',
     description: 'native research. 모든 것을 AI로, 그 방법을 연구합니다.',
   },
   '/careers/': {

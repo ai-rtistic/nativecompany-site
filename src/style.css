@@ -429,14 +429,10 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
 /* ── 연구(native research) ───────────────────────── */
 .rhero { padding-bottom: clamp(48px, 6vw, 72px); }
 .rhero__cta { display: flex; gap: 28px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 8px; animation: rise 1.1s var(--ease) .4s both; }
-/* 첫 그림: 조용한 색면 다섯 칸 (파랑 하나 + 검정·회색) */
-.rstrip { display: grid; grid-template-columns: 1.3fr 1fr .8fr 1fr .6fr; height: clamp(160px, 22vw, 300px); margin-bottom: clamp(72px, 9vw, 120px); }
-.rstrip > div { height: 100%; }
-.ra-art--0 { background: radial-gradient(120% 90% at 20% 110%, #2b5bff 0 38%, #6f8cff 52%, #e9eeff 78%); }
-.ra-art--1 { background: #0b0b0c radial-gradient(circle, #2b5bff 1.6px, transparent 2px) 0 0 / 18px 18px; }
-.ra-art--2 { background: repeating-radial-gradient(circle at 70% 120%, #e9eeff 0 10px, #fff 10px 22px), #fff; box-shadow: inset 0 0 0 1px var(--line); }
-.ra-art--3 { background: linear-gradient(90deg, #f4f5f7 0 46%, #2b5bff 46% 54%, #f4f5f7 54%); }
-.ra-art--4 { background: conic-gradient(from 200deg at 50% 60%, #0b0b0c, #1a2a6b, #2b5bff, #0b0b0c); }
+/* 첫 그림: 파란 타일 위로 이어지는 호 (오너 제작) */
+.rhero__art { margin: 0 auto clamp(72px, 9vw, 120px); }
+.rhero__art img { display: block; width: 100%; height: auto; aspect-ratio: 2000 / 667; object-fit: cover; }
+@media (max-width: 640px) { .rhero__art img { aspect-ratio: 4 / 3; object-position: 50% 50%; } }
 .rhero__mark img { height: clamp(30px, 3.6vw, 46px); width: auto; display: block; margin-inline: auto; animation: rise 1s var(--ease) both; }
 .pubs { list-style: none; padding: 0; margin: 0; }
 .pubs__head, .pubs__row { display: grid; grid-template-columns: 140px minmax(0, 1fr) 110px; gap: var(--layout-gutter); padding-block: 20px; border-bottom: 1px solid var(--line); align-items: baseline; }
@@ -448,8 +444,6 @@ a.pubs__title:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pubs__kind { font-size: 14px; color: var(--ink-muted); text-align: right; }
 .pubs__row--empty .pubs__title { font-weight: 500; }
 @media (max-width: 860px) {
-  .rstrip { grid-template-columns: 1.3fr 1fr .8fr; }
-  .rstrip > div:nth-child(n+4) { display: none; }
   .pubs__head { display: none; }
   .pubs__row { grid-template-columns: 1fr auto; gap: 6px 16px; }
   .pubs__date { grid-row: 1; }
