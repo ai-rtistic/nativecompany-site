@@ -44,6 +44,10 @@
 
 {{FOOTER}}
 <script src="/favicon-blink.js" defer></script>
-<script type="module" src="/src/research-art.js"></script>
+<script type="module">
+  // 비교용: ?v=line 이면 선 버전, 아니면 픽셀 버전 (하나로 정하면 이 분기를 지운다)
+  if (new URLSearchParams(location.search).get('v') === 'line') import('/src/research-line.js')
+  else import('/src/research-art.js')
+</script>
 </body>
 </html>
