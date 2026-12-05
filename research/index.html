@@ -46,11 +46,12 @@
 <script src="/favicon-blink.js" defer></script>
 <script type="module">
   // 비교용 시안 고르기 (하나로 정하면 이 분기를 지운다)
-  //   기본·?v=blue·?v=black·?v=crt → 명암 그림을 칸마다 다른 기법(0/1, 아스키, 픽셀)으로 / ?v=line → 이어지는 선 / ?v=old → 첫 픽셀판
+  //   기본·?v=earth → 지구(해상도 띠) / ?v=blue·black·crt → 명암 모자이크 / ?v=line → 이어지는 선 / ?v=old → 첫 픽셀판
   const v = new URLSearchParams(location.search).get('v')
   if (v === 'line') import('/src/research-line.js')
   else if (v === 'old') import('/src/research-art.js')
-  else import('/src/research-dither.js')
+  else if (v === 'blue' || v === 'black' || v === 'crt') import('/src/research-dither.js')
+  else import('/src/research-earth.js')
 </script>
 </body>
 </html>

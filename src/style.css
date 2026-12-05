@@ -432,6 +432,9 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
 /* 첫 그림(모자이크): 파랑·흰색 2색 픽셀 14칸, 12열 x 4행. 그림은 src/research-art.js */
 .rmosaic { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); height: clamp(420px, 54vw, 700px); border-radius: var(--r-tile); overflow: hidden; margin-bottom: clamp(72px, 9vw, 120px); }
 .rmosaic canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+/* 지구(src/research-earth.js): 넓은 그림 한 장 */
+.rmosaic.re { display: block; background: var(--native-blue); }
+.rmosaic.re canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* 픽셀 개선판(src/research-dither.js): 글자 칸은 매끈하게, CRT는 빛 번짐 + 주사선 */
 .rmosaic canvas.dz-text { image-rendering: auto; }
 .rmosaic.dz--crt canvas { filter: drop-shadow(0 0 2px rgba(61, 107, 255, .9)) drop-shadow(0 0 6px rgba(61, 107, 255, .45)); }
@@ -468,6 +471,7 @@ a.pubs__title:hover { text-decoration: underline; text-underline-offset: 4px; }
 .rjoin { display: grid; gap: 20px; justify-items: center; text-align: center; }
 .rjoin__go { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
 @media (max-width: 860px) {
+  .rmosaic.re { height: 118vw; }
   .rmosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 22vw; grid-auto-flow: dense; height: auto; }
   .rmosaic > [class^="m-"] { grid-column: auto !important; grid-row: auto !important; }
   .rmosaic .m-t1 { grid-column: span 2 !important; grid-row: span 2 !important; }
