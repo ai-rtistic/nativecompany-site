@@ -1,10 +1,15 @@
-// 연구 페이지 첫 그림(지구): 흑백 지구 사진 한 장을 파랑·흰색 두 색으로 찍는다.
-// 규칙은 하나 — 아래는 사진처럼 고운 사선 망점, 위로 갈수록 점이 커지고 듬성듬성해져 맨 위는 큰 사각형 몇 개.
+// 연구 페이지 첫 그림(지구): 흑백 지구 사진 한 장을 두 색으로 찍는다.
+// 규칙은 하나 — 아래는 인쇄처럼 고운 사선 망점, 위로 갈수록 칸이 두 배씩 커져 맨 위는 큰 사각형 몇 개.
 // 현실(사진)이 데이터(픽셀)가 되어 가는 장면. 세상을 잇는 지구.
-const BLUE = [43, 91, 255]
-const WHITE = [255, 255, 255]
+//
+// 품질 원칙: ① 칸은 띠마다 격자에 딱 맞춘다(잘린 칸 없음) ② 칸 크기는 단계마다 두 배
+// ③ 바다는 비우고 구름만 남기는 강한 대비 ④ 망점은 크게 그린 뒤 줄여서 매끈하게(계단·일렁임 없음)
+// ⑤ 바탕은 깊은 파랑(밝은 원색 위의 흰 점은 눈이 따갑다)
+const TONES = { deep: '#1f3fc4', brand: '#2b5bff', navy: '#0b1f66', klein: '#1b2fa6' }
+const BG = TONES[new URLSearchParams(location.search).get('c')] || TONES.deep
 const box = document.querySelector('.rmosaic')
 box.classList.add('re')
+box.style.background = BG
 box.replaceChildren()
 const cv = document.createElement('canvas')
 cv.setAttribute('role', 'img')
@@ -13,15 +18,15 @@ box.appendChild(cv)
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16)
 const bayer = (x, y) => BAYER[(y & 3) * 4 + (x & 3)]
+const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]
 
-// 위(0)에서 아래(1)로: 띠마다 칸 크기(CSS px)와 찍는 방식. 아래로 갈수록 해상도가 높다.
+// 위에서 아래로: 띠 높이(비율)와 칸 크기(CSS px). 칸은 두 배씩 작아지고, 맨 아래는 사선 망점.
 const BANDS = [
-  { to: 0.17, cell: 22, mode: 'sq', k: 0.6 },
-  { to: 0.31, cell: 12, mode: 'sq', k: 0.66 },
-  { to: 0.45, cell: 7, mode: 'sq', k: 0.72 },
-  { to: 0.58, cell: 4, mode: 'dither' },
-  { to: 0.71, cell: 2.5, mode: 'dither' },
-  { to: 1.01, cell: 3.2, mode: 'line' },
+  { h: 0.17, cell: 32, k: 0.56 },
+  { h: 0.15, cell: 16, k: 0.6 },
+  { h: 0.15, cell: 8, k: 0.66 },
+  { h: 0.14, cell: 4, k: 0.72 },
+  { h: 1, line: 4.5 },
 ]
 
 const src = { data: null, w: 0, h: 0 }
@@ -35,45 +40,54 @@ img.onload = () => {
 }
 img.src = '/research/earth.jpg'
 
+const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
+
 function render() {
   if (!src.data) return
-  const r = box.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1)
-  const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr)
+  const r = box.getBoundingClientRect()
+  const S = Math.min(4, (window.devicePixelRatio || 1) * 2) // 크게 그린 뒤 브라우저가 줄이며 매끈하게
+  const W = Math.round(r.width * S), H = Math.round(r.height * S)
   if (!W || !H) return
   cv.width = W; cv.height = H
-  // 사진을 칸에 꽉 차게(cover) 맞추는 좌표
   const sc = Math.max(W / src.w, H / src.h), ox = (W - src.w * sc) / 2, oy = (H - src.h * sc) / 2
   const L = (x, y) => {
     const sx = Math.min(src.w - 1, Math.max(0, Math.floor((x - ox) / sc))), sy = Math.min(src.h - 1, Math.max(0, Math.floor((y - oy) / sc)))
-    const v = src.data[(sy * src.w + sx) * 4] / 255
-    return Math.min(1, Math.max(0, (v - 0.08) * 1.25)) ** 1.1 // 우주는 깔끔하게 비우고, 구름은 살린다
+    return smooth(0.22, 0.86, src.data[(sy * src.w + sx) * 4] / 255) // 바다는 비우고 구름만
+  }
+  // 띠 경계를 칸 크기의 배수에 맞춘다
+  const rows = []
+  let y0 = 0
+  for (const B of BANDS) {
+    if (B.line) { rows.push({ ...B, y0, y1: H }); break }
+    const c = B.cell * S
+    const y1 = Math.min(H, y0 + Math.max(1, Math.round((B.h * H) / c)) * c)
+    rows.push({ ...B, y0, y1, c })
+    y0 = y1
   }
   const out = new ImageData(W, H), d = out.data
-  let b = 0
-  for (let y = 0; y < H; y++) {
-    const fy = y / H
-    while (fy > BANDS[b].to) b++
-    const B = BANDS[b], c = B.cell * dpr
-    for (let x = 0; x < W; x++) {
-      let on = false
-      if (B.mode === 'line') {
-        const per = c, t = ((x + y) % per) / per
-        on = t < L(x, y) * 0.92
-      } else {
-        const ix = Math.floor(x / c), iy = Math.floor(y / c)
-        const v = L((ix + 0.5) * c, (iy + 0.5) * c)
-        const th = B.mode === 'sq' ? 0.42 + bayer(ix, iy) * 0.58 : bayer(ix, iy) // 거친 띠일수록 가장 밝은 곳만 남긴다
-        if (v > th) {
-          if (B.mode === 'dither') on = true
-          else { const m = (c * (1 - B.k)) / 2, lx = x - ix * c, ly = y - iy * c; on = lx >= m && lx < c - m && ly >= m && ly < c - m }
+  const bg = hex(BG)
+  for (let i = 0; i < d.length; i += 4) { d[i] = bg[0]; d[i + 1] = bg[1]; d[i + 2] = bg[2]; d[i + 3] = 255 }
+  const dot = (x, y) => { const p = (y * W + x) * 4; d[p] = d[p + 1] = d[p + 2] = 255 }
+  for (const R of rows) {
+    if (R.line) {
+      const per = R.line * S
+      for (let y = R.y0; y < R.y1; y++)
+        for (let x = 0; x < W; x++) {
+          const t = ((x + y) % per) / per, v = L(x, y)
+          if (Math.abs(t - 0.5) * 2 < v * 0.95) dot(x, y)
         }
-      }
-      const col = on ? WHITE : BLUE, p = (y * W + x) * 4
-      d[p] = col[0]; d[p + 1] = col[1]; d[p + 2] = col[2]; d[p + 3] = 255
+      continue
     }
+    const c = R.c, m = Math.round((c * (1 - R.k)) / 2)
+    for (let cy = R.y0; cy + c <= R.y1; cy += c)
+      for (let cx = 0; cx + c <= W; cx += c) {
+        const v = L(cx + c / 2, cy + c / 2)
+        if (v <= 0.08 + bayer(cx / c, cy / c) * 0.84) continue
+        for (let y = cy + m; y < cy + c - m; y++) for (let x = cx + m; x < cx + c - m; x++) dot(x, y)
+      }
   }
   cv.getContext('2d').putImageData(out, 0, 0)
 }
 
 let tm
-new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(render, 120) }).observe(box)
+new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(render, 150) }).observe(box)
