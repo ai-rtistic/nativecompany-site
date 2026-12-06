@@ -28,7 +28,7 @@ const pic = (cls, light, dark, alt, attrs) =>
   `<picture class="${cls}"><img src="${esc(light)}" alt="${esc(alt)}" ${attrs}></picture>`
 const img = (cls, src, alt, attrs) => `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`
 
-function makeRender({ site, pages, company, brands, news, research = [] }, path) {
+function makeRender({ site, pages, company, brands, news, research = [], jobs = [] }, path) {
   const mail = (subject) => `mailto:${company.email}${subject ? `?subject=${encodeURIComponent(`[${subject}] `)}` : ''}`
   const page = pages[path] || pages['/']
 
@@ -162,6 +162,46 @@ function makeRender({ site, pages, company, brands, news, research = [] }, path)
       .join('')}
     </ol>`
 
+  // 채용 목록(Linear·당근 식): 브랜드 칩으로 거르고, 브랜드별로 묶은 줄을 누르면 하는 일·보낼 것이 펼쳐진다.
+  const jobList = () => {
+    const owners = [
+      { id: 'company', nameKo: company.name, logo: '/logos/native-company.svg', alt: site.name },
+      ...brands.map((b) => ({ id: b.id, nameKo: b.nameKo, logo: b.logo, alt: b.name, what: b.what })),
+    ]
+    const groups = owners.map((o) => ({ ...o, items: jobs.filter((j) => j.brand === o.id) })).filter((g) => g.items.length)
+    if (!groups.length) return `<p class="status">지금 열린 자리는 없습니다. 함께하고 싶다면 먼저 연락 주세요.</p>`
+    const chip = (id, label, n, on) =>
+      `<button class="jchip" type="button" data-job-filter="${id}" aria-pressed="${on}">${esc(label)}<span>${n}</span></button>`
+    const li = (items) => `<ul>${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
+    const row = (j, g) => `
+        <details class="job">
+          <summary>
+            <span class="job__t"><b>${esc(j.title)}</b><span>${esc(j.line)}</span></span>
+            <span class="job__m">${esc(j.type)}<span aria-hidden="true">·</span>${esc(j.where)}</span>
+            <span class="job__x" aria-hidden="true"></span>
+          </summary>
+          <div class="job__body">
+            <div><p class="job__k">하는 일</p>${li(j.does)}</div>
+            <div><p class="job__k">메일에 적어 주세요</p>${li(j.send)}</div>
+            <a class="btn btn--blue job__go" href="${mail(`지원 · ${g.nameKo} ${j.title}`)}">지원하기</a>
+          </div>
+        </details>`
+    return `<div class="jobs">
+      <div class="jchips" role="group" aria-label="브랜드로 거르기" hidden>
+        ${chip('all', '전체', jobs.length, true)}${groups.map((g) => chip(g.id, g.nameKo, g.items.length, false)).join('')}
+      </div>
+      ${groups
+        .map(
+          (g) => `
+      <section class="jgroup reveal" data-job-group="${g.id}" aria-label="${esc(g.nameKo)}">
+        <h3 class="jgroup__h">${img('', g.logo, g.alt, 'height="22"')}${g.what ? `<span>${esc(g.what)}</span>` : ''}</h3>
+        ${g.items.map((j) => row(j, g)).join('')}
+      </section>`,
+        )
+        .join('')}
+    </div>`
+  }
+
   // 연구 목록(OpenAI Research 식 색인): 날짜 · 제목 · 구분
   const researchList = () => {
     const head = `<li class="pubs__head" aria-hidden="true"><span>날짜</span><span>제목</span><span>구분</span></li>`
@@ -214,6 +254,7 @@ function makeRender({ site, pages, company, brands, news, research = [] }, path)
     FACTS: facts,
     NEWS: (n) => newsList(n ? Number(n) : 0),
     RESEARCH: researchList,
+    JOBS: jobList,
     WORDS: words,
     MAIL: (s) => mail(s),
     EMAIL: () => esc(company.email),

@@ -125,3 +125,16 @@ document.querySelectorAll('[data-copy]').forEach((b) => {
     }
   })
 })
+
+// 인재 채용: 브랜드 칩으로 목록 거르기 (JS가 없으면 칩 없이 전체 목록)
+const chips = document.querySelector('.jchips')
+if (chips) {
+  chips.hidden = false
+  chips.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-job-filter]')
+    if (!b) return
+    const id = b.dataset.jobFilter
+    chips.querySelectorAll('[data-job-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c === b)))
+    document.querySelectorAll('[data-job-group]').forEach((g) => (g.hidden = id !== 'all' && g.dataset.jobGroup !== id))
+  })
+}
