@@ -22,7 +22,7 @@ native company(네이티브컴퍼니) 회사 사이트 — nativecompany.kr. 계
 - **사업자 정보·브랜드·소식·페이지 제목: `src/content.js` 하나.** 빌드할 때 각 페이지 HTML에 채워 순수 정적 HTML로 만든다. 사실만 쓴다(없는 공고·실적·숫자 금지, 유쳐 언급 금지).
   - 브랜드가 늘면 `brands` 배열에 객체 하나를 더하고, 로고 SVG를 `public/logos/`에 넣는다. 홈·바닥글이 함께 바뀐다(브랜드 페이지 본문은 `brands/index.html`).
   - 소식은 `news` 배열 맨 위에 더한다.
-  - 상호 정정은 2026-12-07에 끝났다. 예전 거래처가 알아보도록 ‘구 아이솔’ 표기를 당분간 둔다. 뺄 때는 `company.formerName`을 `''`로 비운다(바닥글의 ‘구 아이솔’과 JSON-LD `alternateName`의 아이솔이 함께 빠진다).
+  - 상호 정정은 2026-12-07에 끝났다. 화면에는 옛 상호를 쓰지 않는다. `company.formerName`은 JSON-LD `alternateName`(옛 이름 검색용)에만 쓰이며, 비우면 거기서도 빠진다.
 - 화면 배치: 각 페이지 HTML, `src/style.css`.
 - 브랜드 토큰·부품: `src/design-system/` — `brand-nativecampus/design-system/`에서 복사(tokens.css의 `@font-face` 한 줄만 뺌). 원본이 바뀌면 다시 복사한다.
 

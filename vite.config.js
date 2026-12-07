@@ -75,7 +75,7 @@ function makeRender({ site, pages, company, brands, news, research = [], jobs = 
 </div>`
 
   const bizLine = () => {
-    const name = company.formerName ? `${esc(company.name)}(구 ${esc(company.formerName)})` : esc(company.name)
+    const name = esc(company.name)
     return [
       `상호 ${name}`,
       `대표 ${esc(company.ceo)}`,
@@ -139,7 +139,7 @@ function makeRender({ site, pages, company, brands, news, research = [], jobs = 
   const facts = () => {
     const base = `${esc(company.name)} (${esc(company.nameEn)})`
     const rows = [
-      ['상호', company.formerName ? `${base} <span class="former">구 ${esc(company.formerName)}</span>` : base],
+      ['상호', base],
       ['대표자', esc(company.ceo)],
       ['사업자등록번호', esc(company.bizId)],
       ['주소', esc(company.address)],

@@ -254,7 +254,6 @@ a { color: var(--native-blue); text-underline-offset: 3px; text-decoration-thick
 
 .facts li { font-size: 17px; grid-template-columns: 9em minmax(0, 1fr); padding-block: 16px; }
 .facts li > span:last-child { font-variant-numeric: tabular-nums; }
-.former { color: var(--ink-muted); margin-left: .35em; }
 @media (max-width: 600px) { .facts li { grid-template-columns: 1fr; gap: 2px; font-size: 16px; } }
 
 /* ── 회사 소개: 사전 항목 ──────────────────────── */
